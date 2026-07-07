@@ -1,12 +1,7 @@
 import { MapView } from "../features/map/MapView"
 
 const App = () => {
-
-  return (
-    <div>
-      <MapView />
-    </div>
-  )
+  return <MapView />
 }
 
 export default App
