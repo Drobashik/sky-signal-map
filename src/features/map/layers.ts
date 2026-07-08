@@ -123,72 +123,72 @@ const REGION_FILL_COLOR: ExpressionSpecification = [
   "match",
   ["get", "shapeName"],
   "Autonomous Republic of Crimea",
-  "#304d55",
+  "#1c332b",
   "Cherkasy Oblast",
-  "#3f4f38",
+  "#203828",
   "Chernihiv Oblast",
-  "#3b4b48",
+  "#18322b",
   "Chernivtsi Oblast",
-  "#4d4636",
+  "#263824",
   "Dnipropetrovsk Oblast",
-  "#4a4f3d",
+  "#243a27",
   "Donetsk Oblast",
-  "#4c403e",
+  "#233429",
   "Ivano-Frankivsk Oblast",
-  "#394f41",
+  "#1b3828",
   "Kharkiv Oblast",
-  "#3d4956",
+  "#19322e",
   "Kherson Oblast",
-  "#514a36",
+  "#293a24",
   "Khmelnytskyi Oblast",
-  "#414d3d",
+  "#203728",
   "Kirovohrad Oblast",
-  "#4a4638",
+  "#263827",
   "Kyiv",
-  "#6b6653",
+  "#405241",
   "Kyiv Oblast",
-  "#3d4d51",
+  "#1c352f",
   "Luhansk Oblast",
-  "#49403f",
+  "#20332a",
   "Lviv Oblast",
-  "#384f47",
+  "#17372c",
   "Mykolaiv Oblast",
-  "#504638",
+  "#2a3924",
   "Odessa Oblast",
-  "#354d57",
+  "#173330",
   "Poltava Oblast",
-  "#434e39",
+  "#233928",
   "Rivne Oblast",
-  "#3a4f48",
+  "#1a372d",
   "Sevastopol",
-  "#5a4e39",
+  "#31402a",
   "Sumy Oblast",
-  "#3d4a53",
+  "#1a332e",
   "Ternopil Oblast",
-  "#464f3b",
+  "#253929",
   "Vinnytsia Oblast",
-  "#4b4939",
+  "#273928",
   "Volyn Oblast",
-  "#394f4a",
+  "#19372f",
   "Zakarpattia Oblast",
-  "#394f3f",
+  "#173728",
   "Zaporizhia Oblast",
-  "#514638",
+  "#2b3924",
   "Zhytomyr Oblast",
-  "#3c4e46",
-  "#454a46",
+  "#1f372a",
+  "#1e3329",
 ];
 
 const CITY_COLOR: ExpressionSpecification = [
   "match",
   ["get", "class"],
   "capital",
-  "#fff7c7",
+  "#f3ffd8",
   "major",
-  "#b8fff1",
+  "#aee8bf",
   "regional",
-  "#f3f7eb",
-  "#f3f7eb",
+  "#d5e7c9",
+  "#d5e7c9",
 ];
 
 const CITY_RADIUS: ExpressionSpecification = [
@@ -315,11 +315,11 @@ const tuneBaseMap = (map: Map) => {
     setLayout(map, layerId, "visibility", "none");
   });
 
-  setPaint(map, "background", "background-color", "#111310");
-  setPaint(map, "water", "fill-color", "#16485f");
-  setPaint(map, "water", "fill-opacity", 0.5);
-  setPaint(map, "waterway", "line-color", "#2b7193");
-  setPaint(map, "waterway", "line-opacity", 0.52);
+  setPaint(map, "background", "background-color", "#06100b");
+  setPaint(map, "water", "fill-color", "#09241f");
+  setPaint(map, "water", "fill-opacity", 0.62);
+  setPaint(map, "waterway", "line-color", "#2f8e73");
+  setPaint(map, "waterway", "line-opacity", 0.42);
   setPaint(map, "waterway", "line-width", [
     "interpolate",
     ["linear"],
@@ -331,53 +331,53 @@ const tuneBaseMap = (map: Map) => {
     12,
     3.4,
   ]);
-  setPaint(map, "water_name", "text-color", "#7fb0c8");
-  setPaint(map, "water_name", "text-halo-color", "#071018");
+  setPaint(map, "water_name", "text-color", "#73a995");
+  setPaint(map, "water_name", "text-halo-color", "#04100c");
   setPaint(map, "water_name", "text-halo-width", 1.4);
-  setPaint(map, "landuse_residential", "fill-color", "#1d211d");
-  setPaint(map, "landuse_park", "fill-color", "#253426");
-  setPaint(map, "landcover_wood", "fill-color", "#203022");
-  setPaint(map, "building", "fill-color", "#2b2f2a");
-  setPaint(map, "building", "fill-opacity", 0.34);
-  setPaint(map, "boundary_state", "line-color", "#96a596");
-  setPaint(map, "boundary_state", "line-opacity", 0.16);
-  setPaint(map, "boundary_country_z0-4", "line-color", "#b8c5b7");
-  setPaint(map, "boundary_country_z0-4", "line-opacity", 0.28);
-  setPaint(map, "boundary_country_z5-", "line-color", "#b8c5b7");
-  setPaint(map, "boundary_country_z5-", "line-opacity", 0.26);
-  setPaint(map, "highway_motorway_casing", "line-color", "#070906");
-  setPaint(map, "highway_motorway_inner", "line-color", "#b9c2b4");
-  setPaint(map, "highway_motorway_inner", "line-opacity", 0.82);
-  setPaint(map, "highway_major_casing", "line-color", "#070906");
-  setPaint(map, "highway_major_inner", "line-color", "#8d988e");
-  setPaint(map, "highway_major_inner", "line-opacity", 0.68);
-  setPaint(map, "highway_major_subtle", "line-color", "#6f7b72");
-  setPaint(map, "highway_major_subtle", "line-opacity", 0.2);
-  setPaint(map, "highway_minor", "line-color", "#5d665f");
-  setPaint(map, "highway_minor", "line-opacity", 0.24);
-  setPaint(map, "highway_name_other", "text-color", "#b8c5b7");
-  setPaint(map, "highway_name_other", "text-halo-color", "#080b08");
+  setPaint(map, "landuse_residential", "fill-color", "#0c1711");
+  setPaint(map, "landuse_park", "fill-color", "#122417");
+  setPaint(map, "landcover_wood", "fill-color", "#102319");
+  setPaint(map, "building", "fill-color", "#17261d");
+  setPaint(map, "building", "fill-opacity", 0.22);
+  setPaint(map, "boundary_state", "line-color", "#6d8b72");
+  setPaint(map, "boundary_state", "line-opacity", 0.12);
+  setPaint(map, "boundary_country_z0-4", "line-color", "#8fa98e");
+  setPaint(map, "boundary_country_z0-4", "line-opacity", 0.2);
+  setPaint(map, "boundary_country_z5-", "line-color", "#8fa98e");
+  setPaint(map, "boundary_country_z5-", "line-opacity", 0.18);
+  setPaint(map, "highway_motorway_casing", "line-color", "#030805");
+  setPaint(map, "highway_motorway_inner", "line-color", "#9cad86");
+  setPaint(map, "highway_motorway_inner", "line-opacity", 0.58);
+  setPaint(map, "highway_major_casing", "line-color", "#030805");
+  setPaint(map, "highway_major_inner", "line-color", "#718261");
+  setPaint(map, "highway_major_inner", "line-opacity", 0.48);
+  setPaint(map, "highway_major_subtle", "line-color", "#4d614b");
+  setPaint(map, "highway_major_subtle", "line-opacity", 0.18);
+  setPaint(map, "highway_minor", "line-color", "#354a3a");
+  setPaint(map, "highway_minor", "line-opacity", 0.18);
+  setPaint(map, "highway_name_other", "text-color", "#9dae96");
+  setPaint(map, "highway_name_other", "text-halo-color", "#040b06");
   setPaint(map, "highway_name_other", "text-halo-width", 1.2);
-  setPaint(map, "highway_name_motorway", "text-color", "#d1d8c9");
-  setPaint(map, "highway_name_motorway", "text-halo-color", "#080b08");
+  setPaint(map, "highway_name_motorway", "text-color", "#c3d2af");
+  setPaint(map, "highway_name_motorway", "text-halo-color", "#040b06");
   setPaint(map, "highway_name_motorway", "text-halo-width", 1.2);
 
   BASE_PLACE_LABEL_LAYERS.forEach((layerId) => {
     setLayout(map, layerId, "text-field", LOCAL_PLACE_TEXT_FIELD);
-    setPaint(map, layerId, "text-color", "#fbfff4");
+    setPaint(map, layerId, "text-color", "#dcebd2");
     setPaint(map, layerId, "text-opacity", 0.98);
-    setPaint(map, layerId, "text-halo-color", "#030503");
+    setPaint(map, layerId, "text-halo-color", "#020704");
     setPaint(map, layerId, "text-halo-width", 2.15);
     setPaint(map, layerId, "text-halo-blur", 0.18);
   });
 
-  setPaint(map, "place_town", "text-color", "#fffdf1");
+  setPaint(map, "place_town", "text-color", "#dcebd2");
   setPaint(map, "place_town", "text-halo-width", 2.55);
-  setPaint(map, "place_city", "text-color", "#fffdf1");
+  setPaint(map, "place_city", "text-color", "#e8f4dc");
   setPaint(map, "place_city", "text-halo-width", 2.75);
-  setPaint(map, "place_city_large", "text-color", "#fff7c7");
+  setPaint(map, "place_city_large", "text-color", "#f4ffd6");
   setPaint(map, "place_city_large", "text-halo-width", 3);
-  setPaint(map, "place_state", "text-color", "#e4ecdd");
+  setPaint(map, "place_state", "text-color", "#bdcdb8");
   setPaint(map, "place_state", "text-opacity", 0.9);
 };
 
@@ -437,8 +437,8 @@ const addUkraineLayers = (map: Map) => {
     source: NEIGHBOR_DIM_SOURCE_ID,
     maxzoom: 10.5,
     paint: {
-      "fill-color": "#020509",
-      "fill-opacity": 0.72,
+      "fill-color": "#010604",
+      "fill-opacity": 0.76,
     },
   } as AddLayerObject);
 
@@ -454,9 +454,9 @@ const addUkraineLayers = (map: Map) => {
         ["linear"],
         ["zoom"],
         4,
-        0.2,
+        0.24,
         7,
-        0.3,
+        0.36,
       ],
     },
   } as AddLayerObject);
@@ -467,10 +467,10 @@ const addUkraineLayers = (map: Map) => {
     source: REGIONS_SOURCE_ID,
     maxzoom: 11,
     paint: {
-      "line-color": "#6f8f88",
+      "line-color": "#72a878",
       "line-width": LINE_WIDTH_STRONG,
       "line-blur": 1.5,
-      "line-opacity": 0.12,
+      "line-opacity": 0.1,
     },
   } as AddLayerObject);
 
@@ -480,9 +480,9 @@ const addUkraineLayers = (map: Map) => {
     source: REGIONS_SOURCE_ID,
     maxzoom: 11,
     paint: {
-      "line-color": "#879186",
+      "line-color": "#7f967d",
       "line-width": LINE_WIDTH_MEDIUM,
-      "line-opacity": 0.32,
+      "line-opacity": 0.24,
     },
   } as AddLayerObject);
 
@@ -492,9 +492,9 @@ const addUkraineLayers = (map: Map) => {
     source: COUNTRY_SOURCE_ID,
     maxzoom: 12.5,
     paint: {
-      "line-color": "#e8fff5",
+      "line-color": "#c4e8b8",
       "line-width": LINE_WIDTH_STRONG,
-      "line-opacity": 0.84,
+      "line-opacity": 0.72,
       "line-blur": 0.25,
     },
   } as AddLayerObject);
@@ -517,10 +517,10 @@ const addUkraineLayers = (map: Map) => {
       "text-ignore-placement": false,
     },
     paint: {
-      "text-color": "#e5ecdf",
-      "text-halo-color": "#060806",
+      "text-color": "#bdd1b8",
+      "text-halo-color": "#020704",
       "text-halo-width": 2.1,
-      "text-opacity": 0.78,
+      "text-opacity": 0.7,
     },
   } as AddLayerObject);
 
@@ -532,8 +532,8 @@ const addUkraineLayers = (map: Map) => {
     paint: {
       "circle-radius": CITY_RADIUS,
       "circle-color": CITY_COLOR,
-      "circle-opacity": 0.94,
-      "circle-stroke-color": "#050805",
+      "circle-opacity": 0.86,
+      "circle-stroke-color": "#010402",
       "circle-stroke-width": [
         "interpolate",
         ["linear"],
@@ -543,7 +543,7 @@ const addUkraineLayers = (map: Map) => {
         8,
         1.8,
       ],
-      "circle-stroke-opacity": 0.9,
+      "circle-stroke-opacity": 0.86,
     },
   } as AddLayerObject);
 
@@ -565,8 +565,8 @@ const addUkraineLayers = (map: Map) => {
       "text-ignore-placement": false,
     },
     paint: {
-      "text-color": "#fffdf1",
-      "text-halo-color": "#030503",
+      "text-color": "#f0ffe4",
+      "text-halo-color": "#010402",
       "text-halo-width": 3.2,
       "text-halo-blur": 0.65,
     },
@@ -590,8 +590,8 @@ const addUkraineLayers = (map: Map) => {
       "text-ignore-placement": false,
     },
     paint: {
-      "text-color": "#fffdf1",
-      "text-halo-color": "#030503",
+      "text-color": "#e4f2d8",
+      "text-halo-color": "#010402",
       "text-halo-width": 3.25,
       "text-halo-blur": 0.7,
     },

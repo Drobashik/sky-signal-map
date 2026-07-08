@@ -11,6 +11,7 @@ body,
 }
 
 body {
+  overflow: hidden;
   background-color: black;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
