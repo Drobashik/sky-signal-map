@@ -9,6 +9,7 @@ type PathBounds = {
 };
 
 type TargetIconShape = {
+  bounds: PathBounds;
   viewBox: string;
   path: string;
   fillRule?: "evenodd" | "nonzero";
@@ -66,20 +67,29 @@ export const JET_SHAHED_PATH_BOUNDS = getPathBounds(
 
 export const TARGET_ICON_SHAPES: Record<TargetTypeId, TargetIconShape> = {
   shahed: {
+    bounds: SHAHED_PATH_BOUNDS,
     viewBox: "0 0 342 341",
     path: SHAHED_SILHOUETTE_PATH,
   },
   jetShahed: {
+    bounds: JET_SHAHED_PATH_BOUNDS,
     viewBox: "0 0 1254 1254",
     path: JET_SHAHED_SILHOUETTE_PATH,
     fillRule: "evenodd",
   },
   recon: {
+    bounds: { x: 1.2, y: 4.2, width: 29.6, height: 16.1 },
+    viewBox: "0 0 32 24",
+    path: "M16 4.2c1.4.5 2.3 1.8 2.5 3.8l12.3 4.1-.6 2.7-11.6-2.1-.5 3.8 2.8 2.6-.8 1.2-4.1-1.7-4.1 1.7-.8-1.2 2.8-2.6-.5-3.8-11.6 2.1-.6-2.7L13.5 8c.2-2 1.1-3.3 2.5-3.8Z",
+  },
+  ballistic: {
+    bounds: { x: 6.2, y: 1.1, width: 11.6, height: 21.5 },
     viewBox: "0 0 24 24",
-    path: "M12 2.6 15 10l7 2-7 2-3 7.4L9 14l-7-2 7-2 3-7.4Z",
+    path: "M12 1.1c1.2 1.5 1.8 3.5 1.8 5.1v9.9l4 3.3-.8 1.2-3.2-1.2v3.2h-3.6v-3.2L7 20.6l-.8-1.2 4-3.3V6.2c0-1.6.6-3.6 1.8-5.1Z",
   },
   missile: {
+    bounds: { x: 4.5, y: 1.4, width: 15, height: 21.2 },
     viewBox: "0 0 24 24",
-    path: "M12 2c3.5 2.5 4.5 9.3 2.7 15.2l3.1 4.3-5.8-2.6-5.8 2.6 3.1-4.3C7.5 11.3 8.5 4.5 12 2Z",
+    path: "M12 1.4c1.2 1.2 1.6 2.6 1.6 4.8v3l5.9 3-.3 1-5.6-1.2-.2 5.2-.6 5.4h-1.6l-.6-5.4-.2-5.2-5.6 1.2-.3-1 5.9-3v-3c0-2.2.4-3.6 1.6-4.8Z",
   },
 };

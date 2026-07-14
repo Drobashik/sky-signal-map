@@ -1,8 +1,10 @@
 import type { AddLayerObject } from "maplibre-gl";
 import { GeoJSONSource, Map } from "maplibre-gl";
+import type { MapThemeId } from "../../../model/mapTheme";
+import { getMapThemePalette } from "../mapThemeConfig";
 import { registerTargetIcons } from "./targetIcons";
 import {
-  TARGET_COLOR,
+  getTargetAccentExpression,
   TARGET_HIT_RADIUS,
   TARGET_ICON_SIZE,
   TARGET_SELECTION_HALO_RADIUS,
@@ -21,8 +23,11 @@ const addLayer = (map: Map, layer: AddLayerObject) => {
   }
 };
 
-export const setupTargetLayers = (map: Map) => {
-  registerTargetIcons(map);
+export const setupTargetLayers = (map: Map, theme: MapThemeId) => {
+  const colors = getMapThemePalette(theme);
+  const targetAccent = getTargetAccentExpression(theme);
+
+  registerTargetIcons(map, theme);
 
   if (!map.getSource(TARGETS_SOURCE_ID)) {
     map.addSource(TARGETS_SOURCE_ID, {
@@ -41,7 +46,7 @@ export const setupTargetLayers = (map: Map) => {
     filter: ["==", ["get", "selected"], true],
     paint: {
       "circle-radius": TARGET_SELECTION_HALO_RADIUS,
-      "circle-color": TARGET_COLOR,
+      "circle-color": targetAccent,
       "circle-opacity": 0.09,
       "circle-blur": 0.72,
     },
@@ -54,9 +59,9 @@ export const setupTargetLayers = (map: Map) => {
     filter: ["==", ["get", "selected"], true],
     paint: {
       "circle-radius": TARGET_SELECTION_RADIUS,
-      "circle-color": TARGET_COLOR,
+      "circle-color": targetAccent,
       "circle-opacity": 0.035,
-      "circle-stroke-color": TARGET_COLOR,
+      "circle-stroke-color": targetAccent,
       "circle-stroke-width": 2,
       "circle-stroke-opacity": 0.9,
     },
@@ -68,8 +73,13 @@ export const setupTargetLayers = (map: Map) => {
     source: TARGETS_SOURCE_ID,
     paint: {
       "circle-radius": TARGET_SHADOW_RADIUS,
-      "circle-color": "#000000",
-      "circle-opacity": ["case", ["get", "selected"], 0.72, 0.62],
+      "circle-color": colors.targetShadow,
+      "circle-opacity": [
+        "case",
+        ["get", "selected"],
+        colors.selectedTargetShadowOpacity,
+        colors.targetShadowOpacity,
+      ],
       "circle-blur": 0.48,
     },
   } as AddLayerObject);
@@ -140,8 +150,8 @@ export const setupTargetLayers = (map: Map) => {
       "text-ignore-placement": true,
     },
     paint: {
-      "text-color": "#fffdf1",
-      "text-halo-color": "#030503",
+      "text-color": colors.targetLabel,
+      "text-halo-color": colors.targetLabelHalo,
       "text-halo-width": 2.2,
       "text-halo-blur": 0.45,
     },

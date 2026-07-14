@@ -1,19 +1,28 @@
 import type { ExpressionSpecification } from "@maplibre/maplibre-gl-style-spec";
-import { TARGET_TYPES } from "../../../model/targetCatalog";
+import {
+  TARGET_TYPES,
+  TARGET_TYPE_OPTIONS,
+} from "../../../model/targetCatalog";
+import type { MapThemeId } from "../../../model/mapTheme";
 
-export const TARGET_COLOR: ExpressionSpecification = [
-  "match",
-  ["get", "type"],
-  "shahed",
-  TARGET_TYPES.shahed.color,
-  "jetShahed",
-  TARGET_TYPES.jetShahed.color,
-  "recon",
-  TARGET_TYPES.recon.color,
-  "missile",
-  TARGET_TYPES.missile.color,
-  "#ffffff",
-];
+const getThemeAccent = (
+  targetType: (typeof TARGET_TYPES)[keyof typeof TARGET_TYPES],
+  theme: MapThemeId,
+) =>
+  theme === "light" ? targetType.lightHaloColor : targetType.haloColor;
+
+export const getTargetAccentExpression = (
+  theme: MapThemeId,
+): ExpressionSpecification =>
+  [
+    "match",
+    ["get", "type"],
+    ...TARGET_TYPE_OPTIONS.flatMap((targetType) => [
+      targetType.id,
+      getThemeAccent(targetType, theme),
+    ]),
+    theme === "light" ? "#263c2d" : "#eef7ed",
+  ] as unknown as ExpressionSpecification;
 
 export const TARGET_ICON_SIZE: ExpressionSpecification = [
   "interpolate",

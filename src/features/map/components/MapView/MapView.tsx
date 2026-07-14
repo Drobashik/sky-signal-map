@@ -4,14 +4,18 @@ import "./MapLibreControls.css";
 import { useCallback, useState, type PointerEvent } from "react";
 import { useAirTargets } from "../../hooks/useAirTargets";
 import { useMapLibre } from "../../hooks/useMapLibre";
+import { useMapTheme } from "../../hooks/useMapTheme";
 import { localTargetStorage } from "../../services/targetStorage";
+import { localThemeStorage } from "../../services/themeStorage";
 import { MapLoadingIndicator } from "../MapLoadingIndicator/MapLoadingIndicator";
 import { TargetPanel } from "../TargetPanel/TargetPanel";
 import { TargetPanelToggle } from "../TargetPanelToggle/TargetPanelToggle";
+import { ThemeToggle } from "../ThemeToggle/ThemeToggle";
 
 export const MapView = () => {
   const [isTargetPanelOpen, setIsTargetPanelOpen] = useState(false);
   const openTargetPanel = useCallback(() => setIsTargetPanelOpen(true), []);
+  const { theme, toggleTheme } = useMapTheme({ storage: localThemeStorage });
   const {
     activeTargetType,
     addTargetAt,
@@ -35,6 +39,7 @@ export const MapView = () => {
     onTargetAdd: addTargetAt,
     onTargetSelect: selectTarget,
     selectedTargetId,
+    theme,
     targets,
   });
 
@@ -51,16 +56,19 @@ export const MapView = () => {
   );
 
   return (
-    <div className="map-shell">
+    <div className="map-shell" data-theme={theme}>
       <div ref={mapContainerRef} className="map-container" />
-      <TargetPanelToggle
-        activeTargetType={activeTargetType}
-        isOpen={isTargetPanelOpen}
-        isPlacingTarget={isPlacingTarget}
-        onClick={() => setIsTargetPanelOpen((isOpen) => !isOpen)}
-        onPointerDownCapture={clearMapSelectionFromInterface}
-        targetCount={targets.length}
-      />
+      <div className="map-toolbar">
+        <TargetPanelToggle
+          activeTargetType={activeTargetType}
+          isOpen={isTargetPanelOpen}
+          isPlacingTarget={isPlacingTarget}
+          onClick={() => setIsTargetPanelOpen((isOpen) => !isOpen)}
+          onPointerDownCapture={clearMapSelectionFromInterface}
+          targetCount={targets.length}
+        />
+        <ThemeToggle theme={theme} onToggle={toggleTheme} />
+      </div>
       {isTargetPanelOpen && (
         <TargetPanel
           activeTargetType={activeTargetType}
