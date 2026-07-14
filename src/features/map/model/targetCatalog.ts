@@ -5,6 +5,7 @@ type TargetTypeDefinition = {
   label: string;
   shortLabel: string;
   mapIcon: string;
+  mapScale: number;
   color: string;
   lightColor: string;
   haloColor: string;
@@ -17,6 +18,7 @@ export const TARGET_TYPES = {
     label: "Шахед",
     shortLabel: "Shahed",
     mapIcon: "target-shahed",
+    mapScale: 1,
     color: "#fffaf0",
     lightColor: "#18160f",
     haloColor: "#e8bd4f",
@@ -27,6 +29,7 @@ export const TARGET_TYPES = {
     label: "Реактивний",
     shortLabel: "Jet",
     mapIcon: "target-jet-shahed",
+    mapScale: 1.03,
     color: "#ffe9dd",
     lightColor: "#2b1710",
     haloColor: "#e7ad73",
@@ -37,6 +40,7 @@ export const TARGET_TYPES = {
     label: "Розвідник",
     shortLabel: "Recon",
     mapIcon: "target-recon",
+    mapScale: 1.2,
     color: "#effcff",
     lightColor: "#111d21",
     haloColor: "#62d7ef",
@@ -47,6 +51,7 @@ export const TARGET_TYPES = {
     label: "Балістична",
     shortLabel: "Балістична",
     mapIcon: "target-ballistic",
+    mapScale: 1.28,
     color: "#f6f8f3",
     lightColor: "#101411",
     haloColor: "#ff6a5d",
@@ -57,6 +62,7 @@ export const TARGET_TYPES = {
     label: "Крилата",
     shortLabel: "Крилата",
     mapIcon: "target-missile",
+    mapScale: 1.18,
     color: "#f3f6ff",
     lightColor: "#11151d",
     haloColor: "#8ca9ff",

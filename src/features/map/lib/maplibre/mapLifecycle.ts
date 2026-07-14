@@ -4,7 +4,9 @@ import {
   ScaleControl,
   type Map,
   type MapContextEvent,
+  type MapSourceDataEvent,
 } from "maplibre-gl";
+import { TARGETS_SOURCE_ID } from "./targets/targetLayerIds";
 
 type LoadingChangeHandler = (isLoading: boolean) => void;
 
@@ -40,6 +42,11 @@ export const initializeMapLifecycle = (
     onLoadingChange(true);
   };
 
+  const showLoadingForSource = (event: MapSourceDataEvent) => {
+    if (event.sourceId === TARGETS_SOURCE_ID) return;
+    showLoading();
+  };
+
   const hideLoadingSoon = () => {
     if (loadingTimeout) window.clearTimeout(loadingTimeout);
     loadingTimeout = window.setTimeout(() => onLoadingChange(false), 220);
@@ -70,9 +77,7 @@ export const initializeMapLifecycle = (
   map.addControl(new ScaleControl({ unit: "metric" }), "bottom-left");
   collapseAttribution();
 
-  map.on("dataloading", showLoading);
-  map.on("sourcedataloading", showLoading);
-  map.on("styledataloading", showLoading);
+  map.on("sourcedataloading", showLoadingForSource);
   map.on("styledata", collapseAttribution);
   map.on("sourcedata", collapseAttribution);
   map.on("idle", hideLoadingSoon);
@@ -85,9 +90,7 @@ export const initializeMapLifecycle = (
       if (attributionFrame) window.cancelAnimationFrame(attributionFrame);
       if (loadingTimeout) window.clearTimeout(loadingTimeout);
 
-      map.off("dataloading", showLoading);
-      map.off("sourcedataloading", showLoading);
-      map.off("styledataloading", showLoading);
+      map.off("sourcedataloading", showLoadingForSource);
       map.off("styledata", collapseAttribution);
       map.off("sourcedata", collapseAttribution);
       map.off("idle", hideLoadingSoon);

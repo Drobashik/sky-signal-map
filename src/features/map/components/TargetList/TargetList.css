@@ -24,6 +24,10 @@
   background: color-mix(in srgb, var(--map-color-accent) 10%, transparent);
 }
 
+.target-list-item[data-primary="true"] {
+  box-shadow: inset 3px 0 0 var(--map-color-accent);
+}
+
 .target-list-item__select {
   display: flex;
   align-items: center;

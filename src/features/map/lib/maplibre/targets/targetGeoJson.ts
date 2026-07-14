@@ -10,28 +10,37 @@ type AirTargetProperties = {
   type: TargetTypeId;
   direction: number;
   icon: string;
+  iconScale: number;
   label: string;
   selected: boolean;
+  primarySelected: boolean;
 };
 
 export const createTargetFeatureCollection = (
   targets: readonly AirTarget[],
+  selectedTargetIds: readonly string[],
   selectedTargetId: string | null,
-): FeatureCollection<Point, AirTargetProperties> => ({
-  type: "FeatureCollection",
-  features: targets.map((target) => ({
-    type: "Feature",
-    properties: {
-      id: target.id,
-      type: target.type,
-      direction: target.direction,
-      icon: TARGET_TYPES[target.type].mapIcon,
-      label: TARGET_TYPES[target.type].label,
-      selected: target.id === selectedTargetId,
-    },
-    geometry: {
-      type: "Point",
-      coordinates: target.coordinates,
-    },
-  })),
-});
+): FeatureCollection<Point, AirTargetProperties> => {
+  const selectedIds = new Set(selectedTargetIds);
+
+  return {
+    type: "FeatureCollection",
+    features: targets.map((target) => ({
+      type: "Feature",
+      properties: {
+        id: target.id,
+        type: target.type,
+        direction: target.direction,
+        icon: TARGET_TYPES[target.type].mapIcon,
+        iconScale: TARGET_TYPES[target.type].mapScale,
+        label: TARGET_TYPES[target.type].label,
+        selected: selectedIds.has(target.id),
+        primarySelected: target.id === selectedTargetId,
+      },
+      geometry: {
+        type: "Point",
+        coordinates: target.coordinates,
+      },
+    })),
+  };
+};

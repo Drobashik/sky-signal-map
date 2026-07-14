@@ -63,13 +63,15 @@
 
 .target-compass__needle {
   position: absolute;
+  bottom: 8px;
   left: calc(50% - 1px);
   top: 8px;
   width: 2px;
-  height: 36px;
+  height: auto;
   background: linear-gradient(var(--map-color-accent) 0 54%, var(--map-needle-tail) 54%);
   border-radius: var(--map-radius-pill);
-  transform-origin: 50% 50%;
+  transform-origin: center;
+  will-change: transform;
 }
 
 .target-compass__needle::before {
@@ -85,6 +87,7 @@
 }
 
 .target-direction__slider {
+  min-width: 0;
   width: 100%;
   accent-color: var(--map-color-accent);
 }
@@ -115,7 +118,7 @@
 
 @media (width <= 460px) {
   .target-direction__body {
-    grid-template-columns: 46px 1fr;
+    grid-template-columns: 46px minmax(0, 1fr);
     gap: 8px;
   }
 

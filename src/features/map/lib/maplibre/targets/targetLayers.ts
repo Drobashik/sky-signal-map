@@ -10,12 +10,14 @@ import {
   TARGET_SELECTION_HALO_RADIUS,
   TARGET_SELECTION_RADIUS,
   TARGET_SHADOW_RADIUS,
+  TARGET_TOUCH_HIT_RADIUS,
 } from "./targetStyleExpressions";
 import { createTargetFeatureCollection } from "./targetGeoJson";
 import type { AirTarget } from "../../../model/airTarget";
-
-const TARGETS_SOURCE_ID = "air-targets";
-export const TARGET_HIT_LAYER_ID = "air-target-hit-area";
+import {
+  TARGET_HIT_LAYER_ID,
+  TARGETS_SOURCE_ID,
+} from "./targetLayerIds";
 
 const addLayer = (map: Map, layer: AddLayerObject) => {
   if (!map.getLayer(layer.id)) {
@@ -26,13 +28,16 @@ const addLayer = (map: Map, layer: AddLayerObject) => {
 export const setupTargetLayers = (map: Map, theme: MapThemeId) => {
   const colors = getMapThemePalette(theme);
   const targetAccent = getTargetAccentExpression(theme);
+  const targetHitRadius = window.matchMedia?.("(pointer: coarse)").matches
+    ? TARGET_TOUCH_HIT_RADIUS
+    : TARGET_HIT_RADIUS;
 
   registerTargetIcons(map, theme);
 
   if (!map.getSource(TARGETS_SOURCE_ID)) {
     map.addSource(TARGETS_SOURCE_ID, {
       type: "geojson",
-      data: createTargetFeatureCollection([], null),
+      data: createTargetFeatureCollection([], [], null),
       buffer: 96,
       maxzoom: 12,
       tolerance: 0,
@@ -60,9 +65,19 @@ export const setupTargetLayers = (map: Map, theme: MapThemeId) => {
     paint: {
       "circle-radius": TARGET_SELECTION_RADIUS,
       "circle-color": targetAccent,
-      "circle-opacity": 0.035,
+      "circle-opacity": [
+        "case",
+        ["get", "primarySelected"],
+        0.05,
+        0.025,
+      ],
       "circle-stroke-color": targetAccent,
-      "circle-stroke-width": 2,
+      "circle-stroke-width": [
+        "case",
+        ["get", "primarySelected"],
+        2.2,
+        1.55,
+      ],
       "circle-stroke-opacity": 0.9,
     },
   } as AddLayerObject);
@@ -106,7 +121,7 @@ export const setupTargetLayers = (map: Map, theme: MapThemeId) => {
     id: "air-target-labels",
     type: "symbol",
     source: TARGETS_SOURCE_ID,
-    filter: ["==", ["get", "selected"], true],
+    filter: ["==", ["get", "primarySelected"], true],
     minzoom: 5.2,
     layout: {
       "text-field": [
@@ -162,7 +177,7 @@ export const setupTargetLayers = (map: Map, theme: MapThemeId) => {
     type: "circle",
     source: TARGETS_SOURCE_ID,
     paint: {
-      "circle-radius": TARGET_HIT_RADIUS,
+      "circle-radius": targetHitRadius,
       "circle-color": "#ffffff",
       "circle-opacity": 0,
     },
@@ -172,11 +187,18 @@ export const setupTargetLayers = (map: Map, theme: MapThemeId) => {
 export const updateTargetSource = (
   map: Map,
   targets: readonly AirTarget[],
+  selectedTargetIds: readonly string[],
   selectedTargetId: string | null,
 ) => {
   const source = map.getSource(TARGETS_SOURCE_ID);
 
   if (source instanceof GeoJSONSource) {
-    source.setData(createTargetFeatureCollection(targets, selectedTargetId));
+    source.setData(
+      createTargetFeatureCollection(
+        targets,
+        selectedTargetIds,
+        selectedTargetId,
+      ),
+    );
   }
 };

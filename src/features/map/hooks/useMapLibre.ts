@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type {
   AirTarget,
   TargetCoordinates,
+  TargetPositionUpdate,
   TargetTypeId,
 } from "../model/airTarget";
 import type { MapThemeId } from "../model/mapTheme";
@@ -20,10 +21,17 @@ import {
 type UseMapLibreOptions = {
   activeTargetType: TargetTypeId;
   currentDirection: number;
+  isGroupSelectionMode: boolean;
   isPlacingTarget: boolean;
   onTargetAdd: (coordinates: TargetCoordinates) => void;
-  onTargetSelect: (targetId: string | null) => void;
+  onTargetSelectionChange: (
+    targetIds: readonly string[],
+    primaryTargetId: string | null,
+    shouldRevealTarget: boolean,
+  ) => void;
+  onTargetsMove: (updates: readonly TargetPositionUpdate[]) => void;
   selectedTargetId: string | null;
+  selectedTargetIds: readonly string[];
   theme: MapThemeId;
   targets: readonly AirTarget[];
 };
@@ -32,8 +40,10 @@ type MapStateSnapshot = Pick<
   UseMapLibreOptions,
   | "activeTargetType"
   | "currentDirection"
+  | "isGroupSelectionMode"
   | "isPlacingTarget"
   | "selectedTargetId"
+  | "selectedTargetIds"
   | "theme"
   | "targets"
 >;
@@ -41,10 +51,13 @@ type MapStateSnapshot = Pick<
 export const useMapLibre = ({
   activeTargetType,
   currentDirection,
+  isGroupSelectionMode,
   isPlacingTarget,
   onTargetAdd,
-  onTargetSelect,
+  onTargetSelectionChange,
+  onTargetsMove,
   selectedTargetId,
+  selectedTargetIds,
   theme,
   targets,
 }: UseMapLibreOptions) => {
@@ -53,12 +66,18 @@ export const useMapLibre = ({
   const stateRef = useRef<MapStateSnapshot>({
     activeTargetType,
     currentDirection,
+    isGroupSelectionMode,
     isPlacingTarget,
     selectedTargetId,
+    selectedTargetIds,
     theme,
     targets,
   });
-  const callbacksRef = useRef({ onTargetAdd, onTargetSelect });
+  const callbacksRef = useRef({
+    onTargetAdd,
+    onTargetSelectionChange,
+    onTargetsMove,
+  });
   const appliedThemeRef = useRef(theme);
   const [isMapLoading, setIsMapLoading] = useState(true);
 
@@ -66,23 +85,31 @@ export const useMapLibre = ({
     stateRef.current = {
       activeTargetType,
       currentDirection,
+      isGroupSelectionMode,
       isPlacingTarget,
       selectedTargetId,
+      selectedTargetIds,
       theme,
       targets,
     };
   }, [
     activeTargetType,
     currentDirection,
+    isGroupSelectionMode,
     isPlacingTarget,
     selectedTargetId,
+    selectedTargetIds,
     theme,
     targets,
   ]);
 
   useEffect(() => {
-    callbacksRef.current = { onTargetAdd, onTargetSelect };
-  }, [onTargetAdd, onTargetSelect]);
+    callbacksRef.current = {
+      onTargetAdd,
+      onTargetSelectionChange,
+      onTargetsMove,
+    };
+  }, [onTargetAdd, onTargetSelectionChange, onTargetsMove]);
 
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return;
@@ -109,12 +136,23 @@ export const useMapLibre = ({
             getState: () => stateRef.current,
             onTargetAdd: (coordinates) =>
               callbacksRef.current.onTargetAdd(coordinates),
-            onTargetSelect: (targetId) =>
-              callbacksRef.current.onTargetSelect(targetId),
+            onTargetSelectionChange: (
+              targetIds,
+              primaryTargetId,
+              shouldRevealTarget,
+            ) =>
+              callbacksRef.current.onTargetSelectionChange(
+                targetIds,
+                primaryTargetId,
+                shouldRevealTarget,
+              ),
+            onTargetsMove: (updates) =>
+              callbacksRef.current.onTargetsMove(updates),
           });
           updateTargetSource(
             map,
             stateRef.current.targets,
+            stateRef.current.selectedTargetIds,
             stateRef.current.selectedTargetId,
           );
         })
@@ -156,6 +194,7 @@ export const useMapLibre = ({
           updateTargetSource(
             map,
             stateRef.current.targets,
+            stateRef.current.selectedTargetIds,
             stateRef.current.selectedTargetId,
           );
         })
@@ -180,17 +219,30 @@ export const useMapLibre = ({
 
   useEffect(() => {
     if (mapRef.current) {
-      updateTargetSource(mapRef.current, targets, selectedTargetId);
+      updateTargetSource(
+        mapRef.current,
+        targets,
+        selectedTargetIds,
+        selectedTargetId,
+      );
     }
-  }, [selectedTargetId, targets]);
+  }, [selectedTargetId, selectedTargetIds, targets]);
 
   useEffect(() => {
     if (!mapRef.current) return;
 
     mapRef.current.getCanvas().style.cursor = isPlacingTarget
       ? getTargetCursor(activeTargetType, currentDirection, theme)
-      : "";
-  }, [activeTargetType, currentDirection, isPlacingTarget, theme]);
+      : isGroupSelectionMode
+        ? "crosshair"
+        : "";
+  }, [
+    activeTargetType,
+    currentDirection,
+    isGroupSelectionMode,
+    isPlacingTarget,
+    theme,
+  ]);
 
   return { isMapLoading, mapContainerRef };
 };
