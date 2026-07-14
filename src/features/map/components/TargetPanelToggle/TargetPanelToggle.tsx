@@ -1,5 +1,5 @@
 import "./TargetPanelToggle.css";
-import type { CSSProperties, PointerEventHandler } from "react";
+import type { CSSProperties } from "react";
 import type { TargetTypeId } from "../../model/airTarget";
 import { TARGET_TYPES } from "../../model/targetCatalog";
 import { TargetTypeIcon } from "../TargetIcons/TargetIcons";
@@ -9,7 +9,6 @@ type TargetPanelToggleProps = {
   isOpen: boolean;
   isPlacingTarget: boolean;
   onClick: () => void;
-  onPointerDownCapture: PointerEventHandler<HTMLButtonElement>;
   targetCount: number;
 };
 
@@ -18,7 +17,6 @@ export const TargetPanelToggle = ({
   isOpen,
   isPlacingTarget,
   onClick,
-  onPointerDownCapture,
   targetCount,
 }: TargetPanelToggleProps) => (
   <button
@@ -28,7 +26,6 @@ export const TargetPanelToggle = ({
     type="button"
     aria-controls="target-panel"
     aria-expanded={isOpen}
-    onPointerDownCapture={onPointerDownCapture}
     onClick={onClick}
   >
     <span

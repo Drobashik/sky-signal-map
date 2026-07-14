@@ -10,6 +10,11 @@ export type TargetTypeId = (typeof TARGET_TYPE_IDS)[number];
 
 export type TargetCoordinates = [number, number];
 
+export type TargetPositionUpdate = {
+  id: string;
+  coordinates: TargetCoordinates;
+};
+
 export type AirTarget = {
   id: string;
   type: TargetTypeId;

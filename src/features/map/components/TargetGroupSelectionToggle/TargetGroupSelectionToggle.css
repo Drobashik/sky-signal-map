@@ -1,0 +1,92 @@
+.target-group-selection-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 7px 9px 7px 8px;
+  color: var(--map-color-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1;
+  background: var(--map-surface-control);
+  border: 1px solid var(--map-border-control);
+  border-radius: var(--map-radius-md);
+  box-shadow: var(--map-shadow-control);
+  cursor: pointer;
+  backdrop-filter: var(--map-control-backdrop);
+  transition:
+    color var(--map-transition-fast),
+    background var(--map-transition-fast),
+    border-color var(--map-transition-fast),
+    transform var(--map-transition-fast);
+}
+
+.target-group-selection-toggle:hover,
+.target-group-selection-toggle[data-active="true"] {
+  background: var(--map-surface-control-active);
+  border-color: var(--map-border-control-active);
+}
+
+.target-group-selection-toggle[data-active="true"] {
+  box-shadow:
+    var(--map-shadow-control),
+    0 0 0 2px var(--map-focus-ring-soft);
+}
+
+.target-group-selection-toggle:active {
+  transform: scale(0.97);
+}
+
+.target-group-selection-toggle:focus-visible {
+  outline: 2px solid var(--map-focus-ring);
+  outline-offset: 2px;
+}
+
+.target-group-selection-toggle__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: var(--map-color-accent);
+}
+
+.target-group-selection-toggle__icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.target-group-selection-toggle__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  color: var(--map-color-accent-ink);
+  font-size: 11px;
+  background: var(--map-color-accent);
+  border-radius: var(--map-radius-pill);
+}
+
+@media (width <= 820px) {
+  .target-group-selection-toggle {
+    min-height: 42px;
+  }
+}
+
+@media (width <= 380px) {
+  .target-group-selection-toggle {
+    padding-right: 8px;
+  }
+
+  .target-group-selection-toggle > span:nth-child(2) {
+    display: none;
+  }
+}

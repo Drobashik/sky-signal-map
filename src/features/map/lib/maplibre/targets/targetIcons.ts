@@ -19,7 +19,6 @@ const ICON_OUTLINE_WIDTH = 6;
 const ICON_INNER_STROKE_WIDTH = 1.25;
 const CURSOR_SIZE = 44;
 const CURSOR_ICON_SIZE = 30;
-const CURSOR_ICON_OFFSET = (CURSOR_SIZE - CURSOR_ICON_SIZE) / 2;
 
 const drawGlow = (
   context: CanvasRenderingContext2D,
@@ -169,6 +168,8 @@ export const getTargetCursor = (
   const fill = theme === "light" ? targetType.lightColor : targetType.color;
   const accent =
     theme === "light" ? targetType.lightHaloColor : targetType.haloColor;
+  const cursorIconSize = CURSOR_ICON_SIZE * targetType.mapScale;
+  const cursorIconOffset = (CURSOR_SIZE - cursorIconSize) / 2;
   const fillRule = iconShape.fillRule
     ? ` fill-rule="${iconShape.fillRule}"`
     : "";
@@ -198,7 +199,7 @@ export const getTargetCursor = (
         stroke-width="1"
       />
       <g transform="rotate(${direction} ${CURSOR_SIZE / 2} ${CURSOR_SIZE / 2})">
-        <svg x="${CURSOR_ICON_OFFSET}" y="${CURSOR_ICON_OFFSET}" width="${CURSOR_ICON_SIZE}" height="${CURSOR_ICON_SIZE}" viewBox="${iconShape.viewBox}" preserveAspectRatio="xMidYMid meet">
+        <svg x="${cursorIconOffset}" y="${cursorIconOffset}" width="${cursorIconSize}" height="${cursorIconSize}" viewBox="${iconShape.viewBox}" preserveAspectRatio="xMidYMid meet">
           <path
             d="${iconShape.path}"
             ${fillRule}

@@ -24,22 +24,32 @@ export const getTargetAccentExpression = (
     theme === "light" ? "#263c2d" : "#eef7ed",
   ] as unknown as ExpressionSpecification;
 
+const getTargetIconSizeAtZoom = (
+  selectedSize: number,
+  regularSize: number,
+): ExpressionSpecification =>
+  [
+    "*",
+    ["number", ["get", "iconScale"], 1],
+    ["case", ["get", "selected"], selectedSize, regularSize],
+  ] as unknown as ExpressionSpecification;
+
 export const TARGET_ICON_SIZE: ExpressionSpecification = [
   "interpolate",
   ["exponential", 1.55],
   ["zoom"],
   4.2,
-  ["case", ["get", "selected"], 0.46, 0.4],
+  getTargetIconSizeAtZoom(0.46, 0.4),
   5.45,
-  ["case", ["get", "selected"], 0.64, 0.56],
+  getTargetIconSizeAtZoom(0.64, 0.56),
   7,
-  ["case", ["get", "selected"], 0.82, 0.72],
+  getTargetIconSizeAtZoom(0.82, 0.72),
   9,
-  ["case", ["get", "selected"], 1.04, 0.92],
+  getTargetIconSizeAtZoom(1.04, 0.92),
   11,
-  ["case", ["get", "selected"], 1.25, 1.12],
+  getTargetIconSizeAtZoom(1.25, 1.12),
   14,
-  ["case", ["get", "selected"], 1.48, 1.34],
+  getTargetIconSizeAtZoom(1.48, 1.34),
 ];
 
 export const TARGET_SHADOW_RADIUS: ExpressionSpecification = [
@@ -112,4 +122,22 @@ export const TARGET_HIT_RADIUS: ExpressionSpecification = [
   34,
   14,
   40,
+];
+
+export const TARGET_TOUCH_HIT_RADIUS: ExpressionSpecification = [
+  "interpolate",
+  ["exponential", 1.45],
+  ["zoom"],
+  4.2,
+  22,
+  5.45,
+  23,
+  7,
+  26,
+  9,
+  30,
+  11,
+  36,
+  14,
+  42,
 ];
