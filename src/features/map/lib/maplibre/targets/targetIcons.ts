@@ -3,26 +3,22 @@ import {
   TARGET_TYPES,
   TARGET_TYPE_OPTIONS,
 } from "../../../model/targetCatalog";
-import {
-  JET_SHAHED_PATH_BOUNDS,
-  JET_SHAHED_SILHOUETTE_PATH,
-  SHAHED_PATH_BOUNDS,
-  SHAHED_SILHOUETTE_PATH,
-  TARGET_ICON_SHAPES,
-} from "../../../model/targetIconShapes";
+import type { MapThemeId } from "../../../model/mapTheme";
+import { TARGET_ICON_SHAPES } from "../../../model/targetIconShapes";
 import type { TargetTypeId } from "../../../model/airTarget";
+import { getMapThemePalette } from "../mapThemeConfig";
 
-type IconShape = "shahed" | "jetShahed" | "recon" | "missile";
+type IconShape = TargetTypeId;
 
-const ICON_SIZE = 192;
-const ICON_RENDER_SCALE = 3;
+const ICON_SIZE = 256;
+const ICON_RENDER_SCALE = 4;
 const ICON_VIEWBOX_SIZE = 96;
-const ICON_DRAW_SCALE = 1.65;
-const ICON_DRAW_OFFSET = (ICON_SIZE - ICON_VIEWBOX_SIZE * ICON_DRAW_SCALE) / 2;
-const ICON_PIXEL_RATIO = 4.8;
-const ICON_FIT_SIZE = 88;
-const CURSOR_SIZE = 36;
-const CURSOR_ICON_SIZE = 32;
+const ICON_PIXEL_RATIO = 6.4;
+const ICON_FIT_SIZE = 80;
+const ICON_OUTLINE_WIDTH = 6;
+const ICON_INNER_STROKE_WIDTH = 1.25;
+const CURSOR_SIZE = 44;
+const CURSOR_ICON_SIZE = 30;
 const CURSOR_ICON_OFFSET = (CURSOR_SIZE - CURSOR_ICON_SIZE) / 2;
 
 const drawGlow = (
@@ -43,11 +39,18 @@ type IconPathBounds = {
   height: number;
 };
 
+type IconPaint = {
+  fill: string;
+  glow: string;
+  innerStroke: string;
+  outline: string;
+};
+
 const drawSilhouettePath = (
   context: CanvasRenderingContext2D,
   path: string,
   bounds: IconPathBounds,
-  color: string,
+  paint: IconPaint,
   fillRule: CanvasFillRule = "nonzero",
 ) => {
   context.save();
@@ -60,71 +63,32 @@ const drawSilhouettePath = (
   context.translate(-bounds.x, -bounds.y);
   context.lineJoin = "round";
   context.lineCap = "round";
-  context.miterLimit = 2;
-  context.lineWidth = 6.3 / scale;
-  context.fillStyle = color;
-  context.strokeStyle = "rgb(2 4 2 / 96%)";
+  context.miterLimit = 1.5;
 
   const silhouette = new Path2D(path);
+
+  drawGlow(context, paint.glow, ICON_RENDER_SCALE);
+  context.lineWidth = ICON_OUTLINE_WIDTH / scale;
+  context.strokeStyle = paint.outline;
+  context.stroke(silhouette);
+
+  context.shadowColor = "transparent";
+  context.shadowBlur = 0;
+  context.fillStyle = paint.fill;
   context.fill(silhouette, fillRule);
+
+  context.lineWidth = ICON_INNER_STROKE_WIDTH / scale;
+  context.strokeStyle = paint.innerStroke;
   context.stroke(silhouette);
   context.restore();
 };
 
-const drawShahed = (context: CanvasRenderingContext2D, color: string) => {
-  drawSilhouettePath(
-    context,
-    SHAHED_SILHOUETTE_PATH,
-    SHAHED_PATH_BOUNDS,
-    color,
-  );
-};
-
-const drawJetShahed = (context: CanvasRenderingContext2D, color: string) => {
-  drawSilhouettePath(
-    context,
-    JET_SHAHED_SILHOUETTE_PATH,
-    JET_SHAHED_PATH_BOUNDS,
-    color,
-    "evenodd",
-  );
-};
-
-const drawRecon = (context: CanvasRenderingContext2D, color: string) => {
-  context.beginPath();
-  context.moveTo(48, 11);
-  context.lineTo(59, 42);
-  context.lineTo(86, 50);
-  context.lineTo(59, 58);
-  context.lineTo(48, 84);
-  context.lineTo(37, 58);
-  context.lineTo(10, 50);
-  context.lineTo(37, 42);
-  context.closePath();
-  context.fillStyle = color;
-  context.fill();
-  context.stroke();
-};
-
-const drawMissile = (context: CanvasRenderingContext2D, color: string) => {
-  context.beginPath();
-  context.moveTo(48, 8);
-  context.bezierCurveTo(61, 18, 64, 45, 58, 70);
-  context.lineTo(68, 88);
-  context.lineTo(48, 78);
-  context.lineTo(28, 88);
-  context.lineTo(38, 70);
-  context.bezierCurveTo(32, 45, 35, 18, 48, 8);
-  context.closePath();
-  context.fillStyle = color;
-  context.fill();
-  context.stroke();
-};
-
 const drawIcon = (
   shape: IconShape,
-  color: string,
+  fill: string,
   haloColor: string,
+  outline: string,
+  innerStroke: string,
 ): ImageData => {
   const renderCanvas = document.createElement("canvas");
   renderCanvas.width = ICON_SIZE * ICON_RENDER_SCALE;
@@ -136,28 +100,19 @@ const drawIcon = (
   }
 
   context.clearRect(0, 0, renderCanvas.width, renderCanvas.height);
-  context.scale(ICON_RENDER_SCALE, ICON_RENDER_SCALE);
-  drawGlow(context, haloColor, ICON_RENDER_SCALE);
-  context.lineJoin = "round";
-  context.lineCap = "round";
-  context.miterLimit = 2;
-  context.lineWidth = 6.3;
-  context.strokeStyle = "rgb(2 4 2 / 94%)";
-  context.save();
-  context.translate(ICON_DRAW_OFFSET, ICON_DRAW_OFFSET);
-  context.scale(ICON_DRAW_SCALE, ICON_DRAW_SCALE);
+  context.scale(
+    renderCanvas.width / ICON_VIEWBOX_SIZE,
+    renderCanvas.height / ICON_VIEWBOX_SIZE,
+  );
 
-  if (shape === "shahed") {
-    drawShahed(context, color);
-  } else if (shape === "jetShahed") {
-    drawJetShahed(context, color);
-  } else if (shape === "recon") {
-    drawRecon(context, color);
-  } else {
-    drawMissile(context, color);
-  }
-
-  context.restore();
+  const iconShape = TARGET_ICON_SHAPES[shape];
+  drawSilhouettePath(
+    context,
+    iconShape.path,
+    iconShape.bounds,
+    { fill, glow: haloColor, innerStroke, outline },
+    iconShape.fillRule,
+  );
 
   const canvas = document.createElement("canvas");
   canvas.width = ICON_SIZE;
@@ -176,13 +131,28 @@ const drawIcon = (
   return outputContext.getImageData(0, 0, ICON_SIZE, ICON_SIZE);
 };
 
-export const registerTargetIcons = (map: Map) => {
+export const registerTargetIcons = (map: Map, theme: MapThemeId) => {
+  const colors = getMapThemePalette(theme);
+
   TARGET_TYPE_OPTIONS.forEach((targetType) => {
-    if (map.hasImage(targetType.mapIcon)) return;
+    const fill = theme === "light" ? targetType.lightColor : targetType.color;
+    const glow =
+      theme === "light" ? targetType.lightHaloColor : targetType.haloColor;
+    const icon = drawIcon(
+      targetType.id,
+      fill,
+      glow,
+      colors.targetIconOutline,
+      colors.targetIconInnerStroke,
+    );
+
+    if (map.hasImage(targetType.mapIcon)) {
+      map.removeImage(targetType.mapIcon);
+    }
 
     map.addImage(
       targetType.mapIcon,
-      drawIcon(targetType.id, targetType.color, targetType.haloColor),
+      icon,
       { pixelRatio: ICON_PIXEL_RATIO },
     );
   });
@@ -191,9 +161,14 @@ export const registerTargetIcons = (map: Map) => {
 export const getTargetCursor = (
   targetTypeId: TargetTypeId,
   direction: number,
+  theme: MapThemeId,
 ) => {
   const targetType = TARGET_TYPES[targetTypeId];
   const iconShape = TARGET_ICON_SHAPES[targetTypeId];
+  const colors = getMapThemePalette(theme);
+  const fill = theme === "light" ? targetType.lightColor : targetType.color;
+  const accent =
+    theme === "light" ? targetType.lightHaloColor : targetType.haloColor;
   const fillRule = iconShape.fillRule
     ? ` fill-rule="${iconShape.fillRule}"`
     : "";
@@ -201,12 +176,40 @@ export const getTargetCursor = (
     <svg xmlns="http://www.w3.org/2000/svg" width="${CURSOR_SIZE}" height="${CURSOR_SIZE}" viewBox="0 0 ${CURSOR_SIZE} ${CURSOR_SIZE}">
       <defs>
         <filter id="target-cursor-shadow" x="-45%" y="-45%" width="190%" height="190%">
-          <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.68"/>
+          <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="${colors.targetCursorShadow}" flood-opacity="0.5"/>
         </filter>
       </defs>
+      <circle
+        cx="${CURSOR_SIZE / 2}"
+        cy="${CURSOR_SIZE / 2}"
+        r="18"
+        fill="${colors.targetCursorSurface}"
+        stroke="${colors.targetCursorRing}"
+        stroke-width="1.5"
+        filter="url(#target-cursor-shadow)"
+      />
+      <circle
+        cx="${CURSOR_SIZE / 2}"
+        cy="${CURSOR_SIZE / 2}"
+        r="14.5"
+        fill="none"
+        stroke="${accent}"
+        stroke-opacity="0.34"
+        stroke-width="1"
+      />
       <g transform="rotate(${direction} ${CURSOR_SIZE / 2} ${CURSOR_SIZE / 2})">
         <svg x="${CURSOR_ICON_OFFSET}" y="${CURSOR_ICON_OFFSET}" width="${CURSOR_ICON_SIZE}" height="${CURSOR_ICON_SIZE}" viewBox="${iconShape.viewBox}" preserveAspectRatio="xMidYMid meet">
-          <path d="${iconShape.path}"${fillRule} fill="${targetType.color}" filter="url(#target-cursor-shadow)"/>
+          <path
+            d="${iconShape.path}"
+            ${fillRule}
+            fill="${fill}"
+            stroke="${colors.targetIconOutline}"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            paint-order="stroke fill"
+            vector-effect="non-scaling-stroke"
+          />
         </svg>
       </g>
     </svg>

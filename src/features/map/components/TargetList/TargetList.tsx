@@ -1,5 +1,5 @@
 import "./TargetList.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import type { AirTarget } from "../../model/airTarget";
 import { TARGET_TYPES } from "../../model/targetCatalog";
 import { TargetTypeIcon, TrashIcon } from "../TargetIcons/TargetIcons";
@@ -63,9 +63,10 @@ export const TargetList = ({
               <span
                 className="target-list-item__marker"
                 style={{
-                  color: targetType.color,
+                  "--target-color-dark": targetType.color,
+                  "--target-color-light": targetType.lightColor,
                   transform: `rotate(${target.direction}deg)`,
-                }}
+                } as CSSProperties}
               >
                 <TargetTypeIcon type={target.type} />
               </span>

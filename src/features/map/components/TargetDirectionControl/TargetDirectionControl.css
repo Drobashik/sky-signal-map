@@ -3,8 +3,8 @@
   flex-direction: column;
   gap: 8px;
   padding: 10px;
-  background: rgb(255 253 241 / 5%);
-  border: 1px solid rgb(255 253 241 / 10%);
+  background: var(--map-surface-muted);
+  border: 1px solid var(--map-border-faint);
   border-radius: var(--map-radius-md);
 }
 
@@ -34,9 +34,9 @@
   width: 52px;
   height: 52px;
   background:
-    linear-gradient(rgb(255 253 241 / 8%), rgb(255 253 241 / 3%)),
-    #111510;
-  border: 1px solid rgb(255 253 241 / 14%);
+    linear-gradient(var(--map-surface-compass-highlight), transparent),
+    var(--map-surface-compass);
+  border: 1px solid var(--map-border-subtle);
   border-radius: 50%;
 }
 
@@ -44,7 +44,7 @@
 .target-compass::after {
   position: absolute;
   content: "";
-  background: rgb(255 253 241 / 18%);
+  background: var(--map-compass-grid);
 }
 
 .target-compass::before {
@@ -67,7 +67,7 @@
   top: 8px;
   width: 2px;
   height: 36px;
-  background: linear-gradient(var(--map-color-accent) 0 54%, rgb(184 255 241 / 18%) 54%);
+  background: linear-gradient(var(--map-color-accent) 0 54%, var(--map-needle-tail) 54%);
   border-radius: var(--map-radius-pill);
   transform-origin: 50% 50%;
 }
@@ -101,7 +101,7 @@
   font: inherit;
   font-size: 12px;
   font-weight: 700;
-  background: rgb(255 253 241 / 8%);
+  background: var(--map-surface-subtle);
   border: 1px solid var(--map-border-subtle);
   border-radius: var(--map-radius-sm);
   cursor: pointer;

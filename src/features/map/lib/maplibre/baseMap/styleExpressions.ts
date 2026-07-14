@@ -1,4 +1,5 @@
 import type { ExpressionSpecification } from "@maplibre/maplibre-gl-style-spec";
+import type { MapThemeId } from "../../../model/mapTheme";
 
 export const REGION_NAME_UK: ExpressionSpecification = [
   "match",
@@ -60,7 +61,7 @@ export const REGION_NAME_UK: ExpressionSpecification = [
   ["get", "shapeName"],
 ];
 
-export const REGION_FILL_COLOR: ExpressionSpecification = [
+const DARK_REGION_FILL_COLOR: ExpressionSpecification = [
   "match",
   ["get", "shapeName"],
   "Autonomous Republic of Crimea",
@@ -120,7 +121,67 @@ export const REGION_FILL_COLOR: ExpressionSpecification = [
   "#1e3329",
 ];
 
-export const CITY_COLOR: ExpressionSpecification = [
+const LIGHT_REGION_FILL_COLOR: ExpressionSpecification = [
+  "match",
+  ["get", "shapeName"],
+  "Autonomous Republic of Crimea",
+  "#dce8db",
+  "Cherkasy Oblast",
+  "#e1ecd8",
+  "Chernihiv Oblast",
+  "#d8e8df",
+  "Chernivtsi Oblast",
+  "#e7ead6",
+  "Dnipropetrovsk Oblast",
+  "#e4ecd7",
+  "Donetsk Oblast",
+  "#dfe7dc",
+  "Ivano-Frankivsk Oblast",
+  "#d9eadb",
+  "Kharkiv Oblast",
+  "#d9e8e3",
+  "Kherson Oblast",
+  "#e8ecd5",
+  "Khmelnytskyi Oblast",
+  "#e0ead9",
+  "Kirovohrad Oblast",
+  "#e5ead8",
+  "Kyiv",
+  "#c9ddca",
+  "Kyiv Oblast",
+  "#d8e8e1",
+  "Luhansk Oblast",
+  "#dde7dc",
+  "Lviv Oblast",
+  "#d4e7dc",
+  "Mykolaiv Oblast",
+  "#e8ead5",
+  "Odessa Oblast",
+  "#d7e6e1",
+  "Poltava Oblast",
+  "#e0ead9",
+  "Rivne Oblast",
+  "#d6e8de",
+  "Sevastopol",
+  "#dfe5cd",
+  "Sumy Oblast",
+  "#d8e7df",
+  "Ternopil Oblast",
+  "#e2ead9",
+  "Vinnytsia Oblast",
+  "#e4ead9",
+  "Volyn Oblast",
+  "#d5e7df",
+  "Zakarpattia Oblast",
+  "#d3e5d9",
+  "Zaporizhia Oblast",
+  "#e8ead4",
+  "Zhytomyr Oblast",
+  "#dce9dc",
+  "#dce8dc",
+];
+
+const DARK_CITY_COLOR: ExpressionSpecification = [
   "match",
   ["get", "class"],
   "capital",
@@ -131,6 +192,24 @@ export const CITY_COLOR: ExpressionSpecification = [
   "#d5e7c9",
   "#d5e7c9",
 ];
+
+const LIGHT_CITY_COLOR: ExpressionSpecification = [
+  "match",
+  ["get", "class"],
+  "capital",
+  "#2f6d48",
+  "major",
+  "#548d67",
+  "regional",
+  "#76967e",
+  "#76967e",
+];
+
+export const getRegionFillColor = (theme: MapThemeId) =>
+  theme === "light" ? LIGHT_REGION_FILL_COLOR : DARK_REGION_FILL_COLOR;
+
+export const getCityColor = (theme: MapThemeId) =>
+  theme === "light" ? LIGHT_CITY_COLOR : DARK_CITY_COLOR;
 
 export const CITY_RADIUS: ExpressionSpecification = [
   "interpolate",

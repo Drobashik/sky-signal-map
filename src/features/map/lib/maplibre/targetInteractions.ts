@@ -4,6 +4,7 @@ import type {
   TargetCoordinates,
   TargetTypeId,
 } from "../../model/airTarget";
+import type { MapThemeId } from "../../model/mapTheme";
 import { getTargetCursor } from "./targets/targetIcons";
 import { TARGET_HIT_LAYER_ID } from "./targets/targetLayers";
 
@@ -11,6 +12,7 @@ type TargetInteractionState = {
   activeTargetType: TargetTypeId;
   currentDirection: number;
   isPlacingTarget: boolean;
+  theme: MapThemeId;
   targets: readonly AirTarget[];
 };
 
@@ -49,7 +51,11 @@ const getClosestTargetId = (
 };
 
 const getPlacementCursor = (state: TargetInteractionState) =>
-  getTargetCursor(state.activeTargetType, state.currentDirection);
+  getTargetCursor(
+    state.activeTargetType,
+    state.currentDirection,
+    state.theme,
+  );
 
 export const bindTargetInteractions = (
   map: Map,

@@ -3,6 +3,7 @@ export const TARGET_TYPE_IDS = [
   "jetShahed",
   "recon",
   "missile",
+  "ballistic",
 ] as const;
 
 export type TargetTypeId = (typeof TARGET_TYPE_IDS)[number];

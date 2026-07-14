@@ -1,4 +1,6 @@
 import type { AddLayerObject, Map } from "maplibre-gl";
+import type { MapThemeId } from "../../../model/mapTheme";
+import { getMapThemePalette } from "../mapThemeConfig";
 import {
   CITIES_SOURCE_ID,
   COUNTRY_SOURCE_ID,
@@ -7,26 +9,28 @@ import {
 } from "./layerIds";
 import { addLayer } from "./layerUtils";
 import {
-  CITY_COLOR,
   CITY_RADIUS,
   CITY_TEXT_SIZE,
+  getCityColor,
+  getRegionFillColor,
   IMPORTANT_CITY_FILTER,
   LINE_WIDTH_MEDIUM,
   LINE_WIDTH_STRONG,
-  REGION_FILL_COLOR,
   REGIONAL_CITY_FILTER,
   REGION_NAME_UK,
 } from "./styleExpressions";
 
-export const addUkraineLayers = (map: Map) => {
+export const addUkraineLayers = (map: Map, theme: MapThemeId) => {
+  const colors = getMapThemePalette(theme);
+
   addLayer(map, {
     id: "neighbor-dim-fill",
     type: "fill",
     source: NEIGHBOR_DIM_SOURCE_ID,
     maxzoom: 10.5,
     paint: {
-      "fill-color": "#010604",
-      "fill-opacity": 0.76,
+      "fill-color": colors.neighborFill,
+      "fill-opacity": colors.neighborOpacity,
     },
   } as AddLayerObject);
 
@@ -36,15 +40,15 @@ export const addUkraineLayers = (map: Map) => {
     source: REGIONS_SOURCE_ID,
     maxzoom: 9.5,
     paint: {
-      "fill-color": REGION_FILL_COLOR,
+      "fill-color": getRegionFillColor(theme),
       "fill-opacity": [
         "interpolate",
         ["linear"],
         ["zoom"],
         4,
-        0.24,
+        colors.regionFillOpacityLow,
         7,
-        0.36,
+        colors.regionFillOpacityHigh,
       ],
     },
   } as AddLayerObject);
@@ -55,10 +59,10 @@ export const addUkraineLayers = (map: Map) => {
     source: REGIONS_SOURCE_ID,
     maxzoom: 11,
     paint: {
-      "line-color": "#72a878",
+      "line-color": colors.regionBoundaryGlow,
       "line-width": LINE_WIDTH_STRONG,
       "line-blur": 1.5,
-      "line-opacity": 0.1,
+      "line-opacity": colors.regionBoundaryGlowOpacity,
     },
   } as AddLayerObject);
 
@@ -68,9 +72,9 @@ export const addUkraineLayers = (map: Map) => {
     source: REGIONS_SOURCE_ID,
     maxzoom: 11,
     paint: {
-      "line-color": "#7f967d",
+      "line-color": colors.regionBoundary,
       "line-width": LINE_WIDTH_MEDIUM,
-      "line-opacity": 0.24,
+      "line-opacity": colors.regionBoundaryOpacity,
     },
   } as AddLayerObject);
 
@@ -80,9 +84,9 @@ export const addUkraineLayers = (map: Map) => {
     source: COUNTRY_SOURCE_ID,
     maxzoom: 12.5,
     paint: {
-      "line-color": "#c4e8b8",
+      "line-color": colors.countryOutline,
       "line-width": LINE_WIDTH_STRONG,
-      "line-opacity": 0.72,
+      "line-opacity": colors.countryOutlineOpacity,
       "line-blur": 0.25,
     },
   } as AddLayerObject);
@@ -105,10 +109,10 @@ export const addUkraineLayers = (map: Map) => {
       "text-ignore-placement": false,
     },
     paint: {
-      "text-color": "#bdd1b8",
-      "text-halo-color": "#020704",
+      "text-color": colors.regionLabel,
+      "text-halo-color": colors.labelHalo,
       "text-halo-width": 2.1,
-      "text-opacity": 0.7,
+      "text-opacity": colors.regionLabelOpacity,
     },
   } as AddLayerObject);
 
@@ -119,9 +123,9 @@ export const addUkraineLayers = (map: Map) => {
     minzoom: 4.4,
     paint: {
       "circle-radius": CITY_RADIUS,
-      "circle-color": CITY_COLOR,
+      "circle-color": getCityColor(theme),
       "circle-opacity": 0.86,
-      "circle-stroke-color": "#010402",
+      "circle-stroke-color": colors.cityDotStroke,
       "circle-stroke-width": [
         "interpolate",
         ["linear"],
@@ -153,8 +157,8 @@ export const addUkraineLayers = (map: Map) => {
       "text-ignore-placement": false,
     },
     paint: {
-      "text-color": "#f0ffe4",
-      "text-halo-color": "#010402",
+      "text-color": colors.importantCityLabel,
+      "text-halo-color": colors.labelHalo,
       "text-halo-width": 3.2,
       "text-halo-blur": 0.65,
     },
@@ -178,8 +182,8 @@ export const addUkraineLayers = (map: Map) => {
       "text-ignore-placement": false,
     },
     paint: {
-      "text-color": "#e4f2d8",
-      "text-halo-color": "#010402",
+      "text-color": colors.regionalCityLabel,
+      "text-halo-color": colors.labelHalo,
       "text-halo-width": 3.25,
       "text-halo-blur": 0.7,
     },

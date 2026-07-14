@@ -27,7 +27,12 @@ export const TargetTypeSelector = ({
           data-placing={isActive}
           data-type={targetType.id}
           key={targetType.id}
-          style={{ "--target-color": targetType.color } as CSSProperties}
+          style={
+            {
+              "--target-color-dark": targetType.color,
+              "--target-color-light": targetType.lightColor,
+            } as CSSProperties
+          }
           type="button"
           aria-pressed={isActive}
           onClick={() => onToggle(targetType.id)}

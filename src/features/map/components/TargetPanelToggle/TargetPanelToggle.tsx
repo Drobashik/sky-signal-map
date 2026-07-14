@@ -1,5 +1,5 @@
 import "./TargetPanelToggle.css";
-import type { PointerEventHandler } from "react";
+import type { CSSProperties, PointerEventHandler } from "react";
 import type { TargetTypeId } from "../../model/airTarget";
 import { TARGET_TYPES } from "../../model/targetCatalog";
 import { TargetTypeIcon } from "../TargetIcons/TargetIcons";
@@ -33,7 +33,12 @@ export const TargetPanelToggle = ({
   >
     <span
       className="target-panel-toggle__icon"
-      style={{ color: TARGET_TYPES[activeTargetType].color }}
+      style={
+        {
+          "--target-color-dark": TARGET_TYPES[activeTargetType].color,
+          "--target-color-light": TARGET_TYPES[activeTargetType].lightColor,
+        } as CSSProperties
+      }
     >
       <TargetTypeIcon type={activeTargetType} />
     </span>

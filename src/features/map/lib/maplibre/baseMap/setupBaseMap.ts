@@ -4,6 +4,7 @@ import type {
   Geometry,
 } from "geojson";
 import type { Map } from "maplibre-gl";
+import type { MapThemeId } from "../../../model/mapTheme";
 import { applyBaseMapTheme } from "./theme";
 import { addUkraineLayers } from "./layers";
 import {
@@ -25,12 +26,13 @@ const loadCountryBoundary = async (signal?: AbortSignal) => {
 
 export const setupUkraineMapLayers = async (
   map: Map,
+  theme: MapThemeId,
   signal?: AbortSignal,
 ) => {
-  applyBaseMapTheme(map);
+  applyBaseMapTheme(map, theme);
   addUkraineSources(map);
 
   const countryBoundary = await loadCountryBoundary(signal);
   addNeighborMaskSource(map, countryBoundary);
-  addUkraineLayers(map);
+  addUkraineLayers(map, theme);
 };
