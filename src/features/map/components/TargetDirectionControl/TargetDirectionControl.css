@@ -1,0 +1,134 @@
+.target-direction {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: rgb(255 253 241 / 5%);
+  border: 1px solid rgb(255 253 241 / 10%);
+  border-radius: var(--map-radius-md);
+}
+
+.target-direction__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--map-color-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.target-direction__header strong {
+  color: var(--map-color-text);
+  font-size: 16px;
+}
+
+.target-direction__body {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.target-compass {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  background:
+    linear-gradient(rgb(255 253 241 / 8%), rgb(255 253 241 / 3%)),
+    #111510;
+  border: 1px solid rgb(255 253 241 / 14%);
+  border-radius: 50%;
+}
+
+.target-compass::before,
+.target-compass::after {
+  position: absolute;
+  content: "";
+  background: rgb(255 253 241 / 18%);
+}
+
+.target-compass::before {
+  left: 50%;
+  top: 7px;
+  width: 1px;
+  height: 38px;
+}
+
+.target-compass::after {
+  left: 7px;
+  top: 50%;
+  width: 38px;
+  height: 1px;
+}
+
+.target-compass__needle {
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 8px;
+  width: 2px;
+  height: 36px;
+  background: linear-gradient(var(--map-color-accent) 0 54%, rgb(184 255 241 / 18%) 54%);
+  border-radius: var(--map-radius-pill);
+  transform-origin: 50% 50%;
+}
+
+.target-compass__needle::before {
+  position: absolute;
+  left: -4px;
+  top: -2px;
+  width: 0;
+  height: 0;
+  content: "";
+  border-bottom: 8px solid var(--map-color-accent);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+}
+
+.target-direction__slider {
+  width: 100%;
+  accent-color: var(--map-color-accent);
+}
+
+.target-direction__presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.target-direction__presets button {
+  min-height: 32px;
+  color: var(--map-color-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgb(255 253 241 / 8%);
+  border: 1px solid var(--map-border-subtle);
+  border-radius: var(--map-radius-sm);
+  cursor: pointer;
+}
+
+.target-direction__presets button[data-active="true"] {
+  color: var(--map-color-accent-ink);
+  background: var(--map-color-accent);
+  border-color: var(--map-color-accent);
+}
+
+@media (width <= 460px) {
+  .target-direction__body {
+    grid-template-columns: 46px 1fr;
+    gap: 8px;
+  }
+
+  .target-compass {
+    width: 46px;
+    height: 46px;
+  }
+
+  .target-compass::before {
+    height: 32px;
+  }
+
+  .target-compass::after {
+    width: 32px;
+  }
+}

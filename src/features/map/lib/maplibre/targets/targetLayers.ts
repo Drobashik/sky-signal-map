@@ -1,118 +1,19 @@
-import type { FeatureCollection, Point } from "geojson";
-import type { ExpressionSpecification } from "@maplibre/maplibre-gl-style-spec";
 import type { AddLayerObject } from "maplibre-gl";
 import { GeoJSONSource, Map } from "maplibre-gl";
 import { registerTargetIcons } from "./targetIcons";
-import { TARGET_TYPES, type TargetTypeId } from "./targetTypes";
-
-export type AirTarget = {
-  id: string;
-  type: TargetTypeId;
-  coordinates: [number, number];
-  direction: number;
-  createdAt: number;
-};
-
-type AirTargetProperties = {
-  id: string;
-  type: TargetTypeId;
-  direction: number;
-  icon: string;
-  label: string;
-  selected: boolean;
-};
+import {
+  TARGET_COLOR,
+  TARGET_HIT_RADIUS,
+  TARGET_ICON_SIZE,
+  TARGET_SELECTION_HALO_RADIUS,
+  TARGET_SELECTION_RADIUS,
+  TARGET_SHADOW_RADIUS,
+} from "./targetStyleExpressions";
+import { createTargetFeatureCollection } from "./targetGeoJson";
+import type { AirTarget } from "../../../model/airTarget";
 
 const TARGETS_SOURCE_ID = "air-targets";
 export const TARGET_HIT_LAYER_ID = "air-target-hit-area";
-
-const TARGET_COLOR: ExpressionSpecification = [
-  "match",
-  ["get", "type"],
-  "shahed",
-  TARGET_TYPES.shahed.color,
-  "jetShahed",
-  TARGET_TYPES.jetShahed.color,
-  "recon",
-  TARGET_TYPES.recon.color,
-  "missile",
-  TARGET_TYPES.missile.color,
-  "#ffffff",
-];
-
-const TARGET_ICON_SIZE: ExpressionSpecification = [
-  "interpolate",
-  ["exponential", 1.55],
-  ["zoom"],
-  4.2,
-  0.1,
-  5.45,
-  0.32,
-  7,
-  0.58,
-  9,
-  0.96,
-  11,
-  1.28,
-  14,
-  1.48,
-];
-
-const TARGET_RING_RADIUS: ExpressionSpecification = [
-  "interpolate",
-  ["exponential", 1.55],
-  ["zoom"],
-  4.2,
-  5,
-  5.45,
-  12,
-  7,
-  22,
-  9,
-  36,
-  11,
-  46,
-  14,
-  56,
-];
-const TARGET_HIT_RADIUS: ExpressionSpecification = [
-  "interpolate",
-  ["exponential", 1.55],
-  ["zoom"],
-  4.2,
-  14,
-  5.45,
-  20,
-  7,
-  30,
-  9,
-  42,
-  11,
-  54,
-  14,
-  64,
-];
-
-export const createTargetFeatureCollection = (
-  targets: AirTarget[],
-  selectedTargetId: string | null,
-): FeatureCollection<Point, AirTargetProperties> => ({
-  type: "FeatureCollection",
-  features: targets.map((target) => ({
-    type: "Feature",
-    properties: {
-      id: target.id,
-      type: target.type,
-      direction: target.direction,
-      icon: TARGET_TYPES[target.type].mapIcon,
-      label: TARGET_TYPES[target.type].label,
-      selected: target.id === selectedTargetId,
-    },
-    geometry: {
-      type: "Point",
-      coordinates: target.coordinates,
-    },
-  })),
-});
 
 const addLayer = (map: Map, layer: AddLayerObject) => {
   if (!map.getLayer(layer.id)) {
@@ -134,17 +35,42 @@ export const setupTargetLayers = (map: Map) => {
   }
 
   addLayer(map, {
+    id: "air-target-selection-halo",
+    type: "circle",
+    source: TARGETS_SOURCE_ID,
+    filter: ["==", ["get", "selected"], true],
+    paint: {
+      "circle-radius": TARGET_SELECTION_HALO_RADIUS,
+      "circle-color": TARGET_COLOR,
+      "circle-opacity": 0.09,
+      "circle-blur": 0.72,
+    },
+  } as AddLayerObject);
+
+  addLayer(map, {
     id: "air-target-rings",
     type: "circle",
     source: TARGETS_SOURCE_ID,
     filter: ["==", ["get", "selected"], true],
     paint: {
-      "circle-radius": TARGET_RING_RADIUS,
+      "circle-radius": TARGET_SELECTION_RADIUS,
       "circle-color": TARGET_COLOR,
-      "circle-opacity": ["case", ["get", "selected"], 0.22, 0.1],
+      "circle-opacity": 0.035,
       "circle-stroke-color": TARGET_COLOR,
-      "circle-stroke-width": ["case", ["get", "selected"], 2.4, 1.2],
-      "circle-stroke-opacity": ["case", ["get", "selected"], 0.78, 0.44],
+      "circle-stroke-width": 2,
+      "circle-stroke-opacity": 0.9,
+    },
+  } as AddLayerObject);
+
+  addLayer(map, {
+    id: "air-target-contrast-shadows",
+    type: "circle",
+    source: TARGETS_SOURCE_ID,
+    paint: {
+      "circle-radius": TARGET_SHADOW_RADIUS,
+      "circle-color": "#000000",
+      "circle-opacity": ["case", ["get", "selected"], 0.72, 0.62],
+      "circle-blur": 0.48,
     },
   } as AddLayerObject);
 
@@ -181,9 +107,35 @@ export const setupTargetLayers = (map: Map) => {
         "°",
       ],
       "text-font": ["Noto Sans Regular"],
-      "text-size": ["interpolate", ["linear"], ["zoom"], 5, 11, 9, 13],
+      "text-size": [
+        "interpolate",
+        ["linear"],
+        ["zoom"],
+        5,
+        11,
+        9,
+        13,
+        11,
+        13.5,
+        14,
+        14,
+      ],
       "text-anchor": "top",
-      "text-offset": [0, 1.2],
+      "text-offset": [
+        "interpolate",
+        ["linear"],
+        ["zoom"],
+        5.2,
+        ["literal", [0, 2.05]],
+        7,
+        ["literal", [0, 2.2]],
+        9,
+        ["literal", [0, 2.55]],
+        11,
+        ["literal", [0, 2.9]],
+        14,
+        ["literal", [0, 3.35]],
+      ],
       "text-allow-overlap": true,
       "text-ignore-placement": true,
     },
@@ -209,7 +161,7 @@ export const setupTargetLayers = (map: Map) => {
 
 export const updateTargetSource = (
   map: Map,
-  targets: AirTarget[],
+  targets: readonly AirTarget[],
   selectedTargetId: string | null,
 ) => {
   const source = map.getSource(TARGETS_SOURCE_ID);

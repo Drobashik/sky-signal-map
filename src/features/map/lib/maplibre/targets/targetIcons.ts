@@ -1,12 +1,16 @@
 import { Map } from "maplibre-gl";
-import { TARGET_TYPES, TARGET_TYPE_OPTIONS, type TargetTypeId } from "./targetTypes";
+import {
+  TARGET_TYPES,
+  TARGET_TYPE_OPTIONS,
+} from "../../../model/targetCatalog";
 import {
   JET_SHAHED_PATH_BOUNDS,
   JET_SHAHED_SILHOUETTE_PATH,
   SHAHED_PATH_BOUNDS,
   SHAHED_SILHOUETTE_PATH,
   TARGET_ICON_SHAPES,
-} from "./targetIconPaths";
+} from "../../../model/targetIconShapes";
+import type { TargetTypeId } from "../../../model/airTarget";
 
 type IconShape = "shahed" | "jetShahed" | "recon" | "missile";
 
@@ -57,7 +61,7 @@ const drawSilhouettePath = (
   context.lineJoin = "round";
   context.lineCap = "round";
   context.miterLimit = 2;
-  context.lineWidth = 4.8 / scale;
+  context.lineWidth = 6.3 / scale;
   context.fillStyle = color;
   context.strokeStyle = "rgb(2 4 2 / 96%)";
 
@@ -137,7 +141,7 @@ const drawIcon = (
   context.lineJoin = "round";
   context.lineCap = "round";
   context.miterLimit = 2;
-  context.lineWidth = 5;
+  context.lineWidth = 6.3;
   context.strokeStyle = "rgb(2 4 2 / 94%)";
   context.save();
   context.translate(ICON_DRAW_OFFSET, ICON_DRAW_OFFSET);

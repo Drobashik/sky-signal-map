@@ -60,4 +60,3 @@ export const UKRAINE_CITIES: FeatureCollection<Point, CityProperties> = {
     city("Краматорськ", [37.6165, 48.7381], "regional", 29),
   ],
 };
-

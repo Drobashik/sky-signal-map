@@ -1,0 +1,27 @@
+.map-container .maplibregl-ctrl-group {
+  overflow: hidden;
+  background: var(--map-surface-control);
+  border: 1px solid var(--map-border-panel);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 24%);
+}
+
+.map-container .maplibregl-ctrl button {
+  width: 32px;
+  height: 32px;
+  color: #cbdcbe;
+}
+
+.map-container .maplibregl-ctrl button + button {
+  border-top-color: rgb(190 235 170 / 12%);
+}
+
+.map-container .maplibregl-ctrl button:hover {
+  background-color: rgb(154 221 130 / 14%);
+}
+
+.map-container .maplibregl-ctrl-scale {
+  color: #edf8df;
+  background: rgb(5 12 7 / 78%);
+  border-color: rgb(190 235 170 / 52%);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 22%);
+}
