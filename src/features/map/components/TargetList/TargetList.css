@@ -1,0 +1,132 @@
+.target-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  max-height: none;
+  padding-right: 2px;
+  overflow: auto;
+}
+
+.target-list-item {
+  display: grid;
+  grid-template-columns: 1fr 38px;
+  gap: 8px;
+  align-items: center;
+  background: rgb(255 253 241 / 5%);
+  border: 1px solid rgb(255 253 241 / 10%);
+  border-radius: var(--map-radius-md);
+}
+
+.target-list-item[data-selected="true"] {
+  border-color: rgb(184 255 241 / 52%);
+  background: rgb(184 255 241 / 10%);
+}
+
+.target-list-item__select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 6px 8px;
+  color: var(--map-color-text);
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.target-list-item__select:focus-visible {
+  outline: 2px solid rgb(184 255 241 / 62%);
+  outline-offset: -2px;
+  border-radius: var(--map-radius-sm);
+}
+
+.target-list-item__marker {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+}
+
+.target-list-item__marker svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 60%));
+}
+
+.target-list-item__select span:last-child {
+  display: grid;
+  min-width: 0;
+}
+
+.target-list-item__select strong {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.target-list-item__select small {
+  color: var(--map-color-text-muted);
+  font-size: 11px;
+}
+
+.target-list-item__delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: #ffd4d9;
+  font: inherit;
+  background: rgb(255 77 109 / 9%);
+  border: 1px solid rgb(255 77 109 / 18%);
+  border-radius: var(--map-radius-md);
+  cursor: pointer;
+  transition:
+    color var(--map-transition-fast),
+    background var(--map-transition-fast),
+    border-color var(--map-transition-fast),
+    transform var(--map-transition-fast);
+}
+
+.target-list-item__delete:hover {
+  color: var(--map-color-text);
+  background: rgb(255 77 109 / 24%);
+  border-color: rgb(255 77 109 / 46%);
+}
+
+.target-list-item__delete:focus-visible {
+  outline: 2px solid rgb(255 77 109 / 62%);
+  outline-offset: 2px;
+}
+
+.target-list-item__delete:active {
+  transform: scale(0.96);
+}
+
+.target-list-item__delete svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.9;
+}
+
+@media (width <= 820px) {
+  .target-list {
+    flex: 0 0 auto;
+    max-height: 116px;
+  }
+}

@@ -1,5 +1,5 @@
-import jetShahedSvg from "./assets/jet-shahed.svg?raw";
-import type { TargetTypeId } from "./targetTypes";
+import jetShahedSvg from "../assets/jet-shahed.svg?raw";
+import type { TargetTypeId } from "./airTarget";
 
 type PathBounds = {
   x: number;

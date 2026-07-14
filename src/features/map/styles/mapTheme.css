@@ -1,0 +1,29 @@
+.map-shell {
+  --map-app-height: 100vh;
+  --map-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --map-color-canvas: #06100b;
+  --map-color-text: #fffdf1;
+  --map-color-text-muted: #cfd9cd;
+  --map-color-accent: #b8fff1;
+  --map-color-accent-ink: #04100e;
+  --map-surface-panel: rgb(5 12 7 / 86%);
+  --map-surface-control: rgb(5 12 7 / 88%);
+  --map-surface-control-active: rgb(11 25 14 / 90%);
+  --map-surface-subtle: rgb(255 253 241 / 7%);
+  --map-border-panel: rgb(190 235 170 / 14%);
+  --map-border-subtle: rgb(255 253 241 / 12%);
+  --map-radius-sm: 6px;
+  --map-radius-md: 7px;
+  --map-radius-lg: 8px;
+  --map-radius-pill: 999px;
+  --map-shadow-control: 0 12px 30px rgb(0 0 0 / 30%);
+  --map-shadow-panel: 0 18px 42px rgb(0 0 0 / 32%);
+  --map-control-backdrop: blur(14px);
+  --map-transition-fast: 140ms ease;
+}
+
+@supports (height: 100dvh) {
+  .map-shell {
+    --map-app-height: 100dvh;
+  }
+}
