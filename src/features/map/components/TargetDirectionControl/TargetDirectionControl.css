@@ -1,8 +1,8 @@
 .target-direction {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px;
+  gap: 10px;
+  padding: 11px;
   background: var(--map-surface-muted);
   border: 1px solid var(--map-border-faint);
   border-radius: var(--map-radius-md);
@@ -10,104 +10,219 @@
 
 .target-direction__header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  color: var(--map-color-text-muted);
+  gap: 12px;
+}
+
+.target-direction__header > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.target-direction__header span {
+  color: var(--map-color-text);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 750;
+}
+
+.target-direction__header small {
+  color: var(--map-color-text-muted);
+  font-size: 9.5px;
+  font-weight: 550;
+  line-height: 1.3;
 }
 
 .target-direction__header strong {
-  color: var(--map-color-text);
-  font-size: 16px;
+  flex: 0 0 auto;
+  min-width: 52px;
+  padding: 5px 8px;
+  color: var(--map-color-accent);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: center;
+  background: color-mix(in srgb, var(--map-color-accent) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--map-color-accent) 24%, transparent);
+  border-radius: var(--map-radius-pill);
 }
 
 .target-direction__body {
-  display: grid;
-  grid-template-columns: 54px 1fr;
-  align-items: center;
-  gap: 10px;
+  display: flex;
+  justify-content: center;
+  padding: 1px 0;
 }
 
 .target-compass {
   position: relative;
-  width: 52px;
-  height: 52px;
+  width: 166px;
+  height: 166px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: crosshair;
   background:
+    radial-gradient(circle, transparent 0 29%, var(--map-compass-grid) 29.5% 30.2%, transparent 30.7% 48%, var(--map-compass-grid) 48.5% 49.2%, transparent 49.7%),
     linear-gradient(var(--map-surface-compass-highlight), transparent),
     var(--map-surface-compass);
-  border: 1px solid var(--map-border-subtle);
+  border: 1px solid var(--map-border-control-active);
   border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 8px color-mix(in srgb, var(--map-color-accent) 3%, transparent),
+    0 10px 24px color-mix(in srgb, var(--map-icon-shadow) 34%, transparent);
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .target-compass::before,
 .target-compass::after {
   position: absolute;
+  z-index: 0;
   content: "";
   background: var(--map-compass-grid);
+  pointer-events: none;
 }
 
 .target-compass::before {
   left: 50%;
-  top: 7px;
+  top: 15px;
   width: 1px;
-  height: 38px;
+  height: calc(100% - 30px);
 }
 
 .target-compass::after {
-  left: 7px;
+  left: 15px;
   top: 50%;
-  width: 38px;
+  width: calc(100% - 30px);
   height: 1px;
+}
+
+.target-compass:focus-visible {
+  outline: 3px solid var(--map-focus-ring);
+  outline-offset: 3px;
+}
+
+.target-compass__cardinal {
+  position: absolute;
+  z-index: 2;
+  color: var(--map-color-text-muted);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.target-compass__cardinal--north,
+.target-compass__cardinal--south {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.target-compass__cardinal--north {
+  top: 9px;
+  color: var(--map-color-accent);
+}
+
+.target-compass__cardinal--south {
+  bottom: 9px;
+}
+
+.target-compass__cardinal--east,
+.target-compass__cardinal--west {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.target-compass__cardinal--east {
+  right: 9px;
+}
+
+.target-compass__cardinal--west {
+  left: 9px;
 }
 
 .target-compass__needle {
   position: absolute;
-  bottom: 8px;
-  left: calc(50% - 1px);
-  top: 8px;
-  width: 2px;
-  height: auto;
-  background: linear-gradient(var(--map-color-accent) 0 54%, var(--map-needle-tail) 54%);
-  border-radius: var(--map-radius-pill);
+  inset: 22px;
+  z-index: 1;
+  width: calc(100% - 44px);
+  height: calc(100% - 44px);
+  overflow: visible;
+  filter: drop-shadow(0 3px 6px var(--map-icon-shadow));
+  pointer-events: none;
   transform-origin: center;
+  transition: transform 90ms linear;
   will-change: transform;
 }
 
-.target-compass__needle::before {
-  position: absolute;
-  left: -4px;
-  top: -2px;
-  width: 0;
-  height: 0;
-  content: "";
-  border-bottom: 8px solid var(--map-color-accent);
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
+.target-compass:active .target-compass__needle {
+  transition: none;
 }
 
-.target-direction__slider {
-  min-width: 0;
-  width: 100%;
-  accent-color: var(--map-color-accent);
+.target-compass__arrow-shadow {
+  fill: var(--map-color-accent-ink);
+  stroke: var(--map-color-accent-ink);
+  stroke-linejoin: round;
+  stroke-width: 6;
+}
+
+.target-compass__arrow {
+  fill: var(--map-color-accent);
+}
+
+.target-compass__tail {
+  fill: none;
+  stroke: var(--map-needle-tail);
+  stroke-linecap: round;
+  stroke-width: 7;
+}
+
+.target-compass__hub-ring {
+  fill: var(--map-surface-compass);
+  stroke: var(--map-color-accent);
+  stroke-width: 3;
+}
+
+.target-compass__hub {
+  fill: var(--map-color-accent);
 }
 
 .target-direction__presets {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
 }
 
 .target-direction__presets button {
-  min-height: 32px;
+  min-width: 0;
+  min-height: 38px;
+  padding: 5px 3px;
   color: var(--map-color-text);
   font: inherit;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 10.5px;
+  font-weight: 750;
   background: var(--map-surface-subtle);
   border: 1px solid var(--map-border-subtle);
   border-radius: var(--map-radius-sm);
   cursor: pointer;
+  transition:
+    background var(--map-transition-fast),
+    border-color var(--map-transition-fast),
+    transform var(--map-transition-fast);
+}
+
+.target-direction__presets button:hover {
+  background: var(--map-control-hover);
+  border-color: var(--map-border-control-active);
+}
+
+.target-direction__presets button:active {
+  transform: scale(0.96);
+}
+
+.target-direction__presets button:focus-visible {
+  outline: 2px solid var(--map-focus-ring);
+  outline-offset: 2px;
 }
 
 .target-direction__presets button[data-active="true"] {
@@ -117,21 +232,41 @@
 }
 
 @media (width <= 460px) {
-  .target-direction__body {
-    grid-template-columns: 46px minmax(0, 1fr);
-    gap: 8px;
+  .target-direction {
+    gap: 9px;
+    padding: 10px;
   }
 
   .target-compass {
-    width: 46px;
-    height: 46px;
+    width: 174px;
+    height: 174px;
   }
 
-  .target-compass::before {
-    height: 32px;
+  .target-direction__presets button {
+    min-height: 42px;
+  }
+}
+
+@media (height <= 700px) and (width <= 820px) {
+  .target-compass {
+    width: 142px;
+    height: 142px;
   }
 
-  .target-compass::after {
-    width: 32px;
+  .target-compass__needle {
+    inset: 19px;
+    width: calc(100% - 38px);
+    height: calc(100% - 38px);
+  }
+
+  .target-direction__presets button {
+    min-height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .target-compass__needle,
+  .target-direction__presets button {
+    transition: none;
   }
 }

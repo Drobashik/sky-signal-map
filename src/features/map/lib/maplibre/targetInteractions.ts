@@ -22,6 +22,7 @@ type TargetInteractionState = {
   currentDirection: number;
   isGroupSelectionMode: boolean;
   isPlacingTarget: boolean;
+  isPublicationMode: boolean;
   selectedTargetId: string | null;
   selectedTargetIds: readonly string[];
   theme: MapThemeId;
@@ -114,6 +115,7 @@ const getPlacementCursor = (state: TargetInteractionState) =>
   );
 
 const getIdleCursor = (state: TargetInteractionState) => {
+  if (state.isPublicationMode) return "";
   if (state.isPlacingTarget) return getPlacementCursor(state);
   return state.isGroupSelectionMode ? "crosshair" : "";
 };
@@ -321,6 +323,7 @@ export const bindTargetInteractions = (
     if (event.pointerType === "mouse" && event.button !== 0) return;
 
     const state = getState();
+    if (state.isPublicationMode) return;
     const point = getPointerPoint(event);
     const targetId = queryTargetAtPoint(point, state);
     const shouldStartBoxSelection =
@@ -459,6 +462,7 @@ export const bindTargetInteractions = (
 
   const handleTargetEnter = () => {
     const state = getState();
+    if (state.isPublicationMode) return;
     canvas.style.cursor = state.isPlacingTarget
       ? getPlacementCursor(state)
       : "grab";
@@ -466,6 +470,7 @@ export const bindTargetInteractions = (
 
   const handleTargetLeave = () => {
     if (activeGesture?.kind === "target") return;
+    if (getState().isPublicationMode) return;
     canvas.style.cursor = getIdleCursor(getState());
   };
 
@@ -473,6 +478,7 @@ export const bindTargetInteractions = (
     if (Date.now() <= ignoreMapClickUntil) return;
 
     const state = getState();
+    if (state.isPublicationMode) return;
     const targetId = queryTargetAtPoint(event.point, state);
 
     if (targetId) {

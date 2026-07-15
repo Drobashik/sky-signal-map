@@ -150,11 +150,14 @@ export const applyBaseMapTheme = (map: Map, theme: MapThemeId) => {
 
   BASE_PLACE_LABEL_LAYERS.forEach((layerId) => {
     setLayout(map, layerId, "text-field", LOCAL_PLACE_TEXT_FIELD);
+    setLayout(map, layerId, "text-font", ["Noto Sans Regular"]);
+    setLayout(map, layerId, "text-letter-spacing", 0);
+    setLayout(map, layerId, "text-transform", "none");
     setPaint(map, layerId, "text-color", colors.placeLabel);
-    setPaint(map, layerId, "text-opacity", 0.98);
+    setPaint(map, layerId, "text-opacity", 1);
     setPaint(map, layerId, "text-halo-color", colors.labelHalo);
-    setPaint(map, layerId, "text-halo-width", 2.15);
-    setPaint(map, layerId, "text-halo-blur", 0.18);
+    setPaint(map, layerId, "text-halo-width", 2.25);
+    setPaint(map, layerId, "text-halo-blur", 0.04);
   });
 
   SMALL_PLACE_LABEL_LAYERS.forEach((layerId) => {
@@ -177,6 +180,7 @@ export const applyBaseMapTheme = (map: Map, theme: MapThemeId) => {
     setLayout(map, layerId, "text-font", ["Noto Sans Regular"]);
     setLayout(map, layerId, "text-size", VILLAGE_TEXT_SIZE);
     setLayout(map, layerId, "text-letter-spacing", 0.01);
+    setLayout(map, layerId, "text-transform", "none");
     setPaint(map, layerId, "text-color", colors.villageLabel);
     setPaint(map, layerId, "text-opacity", 1);
     setPaint(map, layerId, "text-halo-color", colors.labelHalo);
@@ -187,19 +191,19 @@ export const applyBaseMapTheme = (map: Map, theme: MapThemeId) => {
   setLayout(map, "place_town", "text-size", TOWN_TEXT_SIZE);
   setPaint(map, "place_town", "text-color", colors.townLabel);
   setPaint(map, "place_town", "text-opacity", 1);
-  setPaint(map, "place_town", "text-halo-width", 2.8);
+  setPaint(map, "place_town", "text-halo-width", 2.45);
   setLayout(map, "label_town", "text-size", TOWN_TEXT_SIZE);
   setPaint(map, "label_town", "text-color", colors.townLabel);
   setPaint(map, "label_town", "text-opacity", 1);
-  setPaint(map, "label_town", "text-halo-width", 2.8);
+  setPaint(map, "label_town", "text-halo-width", 2.45);
   setPaint(map, "place_city", "text-color", colors.cityLabel);
-  setPaint(map, "place_city", "text-halo-width", 2.75);
+  setPaint(map, "place_city", "text-halo-width", 2.5);
   setPaint(map, "label_city", "text-color", colors.cityLabel);
-  setPaint(map, "label_city", "text-halo-width", 2.75);
+  setPaint(map, "label_city", "text-halo-width", 2.5);
   setPaint(map, "place_city_large", "text-color", colors.largeCityLabel);
-  setPaint(map, "place_city_large", "text-halo-width", 3);
+  setPaint(map, "place_city_large", "text-halo-width", 2.65);
   setPaint(map, "label_city_capital", "text-color", colors.largeCityLabel);
-  setPaint(map, "label_city_capital", "text-halo-width", 3);
+  setPaint(map, "label_city_capital", "text-halo-width", 2.65);
   setPaint(map, "place_state", "text-color", colors.stateLabel);
   setPaint(map, "place_state", "text-opacity", colors.stateLabelOpacity);
   setPaint(map, "label_state", "text-color", colors.stateLabel);

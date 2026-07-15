@@ -1,8 +1,8 @@
 ﻿import type { FeatureCollection, Point } from "geojson";
 
-type CityClass = "capital" | "major" | "regional";
+export type CityClass = "capital" | "major" | "regional";
 
-type CityProperties = {
+export type CityProperties = {
   nameUk: string;
   class: CityClass;
   rank: number;

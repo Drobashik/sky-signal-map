@@ -3,6 +3,7 @@ import type { MapThemeId } from "../../model/mapTheme";
 import { getMapStyleUrl } from "./mapThemeConfig";
 
 const CENTER: [number, number] = [31.1656, 48.3794];
+const MIN_ZOOM = 3.8;
 const DEVICE_PIXEL_RATIO =
   typeof window === "undefined" ? 1 : Math.min(window.devicePixelRatio, 1.5);
 
@@ -17,7 +18,7 @@ export const createMapOptions = (
   style: getMapStyleUrl(theme),
   center: CENTER,
   zoom: 5.45,
-  minZoom: 4.2,
+  minZoom: MIN_ZOOM,
   maxZoom: 14,
   pitch: 0,
   bearing: 0,
