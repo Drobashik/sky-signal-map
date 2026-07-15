@@ -10,6 +10,7 @@ import { localTargetStorage } from "../../services/targetStorage";
 import { localThemeStorage } from "../../services/themeStorage";
 import { ClearTargetsDialog } from "../ClearTargetsDialog/ClearTargetsDialog";
 import { MapLoadingIndicator } from "../MapLoadingIndicator/MapLoadingIndicator";
+import { MobileTargetQuickActions } from "../MobileTargetQuickActions/MobileTargetQuickActions";
 import { TargetPanel } from "../TargetPanel/TargetPanel";
 import { TargetPanelToggle } from "../TargetPanelToggle/TargetPanelToggle";
 import { TargetGroupSelectionToggle } from "../TargetGroupSelectionToggle/TargetGroupSelectionToggle";
@@ -24,7 +25,10 @@ export const MapView = () => {
   const [isGroupSelectionMode, setIsGroupSelectionMode] = useState(false);
   const [isPublicationMode, setIsPublicationMode] = useState(false);
   const [publicationTargets, setPublicationTargets] = useState<AirTarget[]>([]);
-  const openTargetPanel = useCallback(() => setIsTargetPanelOpen(true), []);
+  const revealSelectedTarget = useCallback(() => {
+    if (window.matchMedia("(width <= 820px)").matches) return;
+    setIsTargetPanelOpen(true);
+  }, []);
   const { theme, toggleTheme } = useMapTheme({ storage: localThemeStorage });
   const {
     activeTargetType,
@@ -45,7 +49,7 @@ export const MapView = () => {
     toggleTargetPlacement,
   } = useAirTargets({
     storage: localTargetStorage,
-    onTargetSelect: openTargetPanel,
+    onTargetSelect: revealSelectedTarget,
   });
   const handlePublicationTargetsChange = useCallback(
     (visibleTargets: readonly AirTarget[]) => {
@@ -85,6 +89,9 @@ export const MapView = () => {
     (targetType: Parameters<typeof toggleTargetPlacement>[0]) => {
       setIsGroupSelectionMode(false);
       toggleTargetPlacement(targetType);
+      if (window.matchMedia("(width <= 820px)").matches) {
+        setIsTargetPanelOpen(false);
+      }
     },
     [toggleTargetPlacement],
   );
@@ -192,6 +199,20 @@ export const MapView = () => {
           </span>
         </div>
       )}
+      {!isPublicationMode &&
+        !isGroupSelectionMode &&
+        !isTargetPanelOpen &&
+        (isPlacingTarget || selectedTargetId) && (
+        <MobileTargetQuickActions
+          direction={currentDirection}
+          onChange={setTargetDirection}
+          onDelete={
+            selectedTargetId
+              ? () => handleDeleteTarget(selectedTargetId)
+              : undefined
+          }
+        />
+      )}
       {!isPublicationMode && isTargetPanelOpen && (
         <TargetPanel
           activeTargetType={activeTargetType}
@@ -199,6 +220,7 @@ export const MapView = () => {
           isGroupSelectionMode={isGroupSelectionMode}
           isPlacingTarget={isPlacingTarget}
           onClear={requestClearTargets}
+          onClose={() => setIsTargetPanelOpen(false)}
           onDelete={handleDeleteTarget}
           onDirectionChange={setTargetDirection}
           onSelect={handlePanelTargetSelect}

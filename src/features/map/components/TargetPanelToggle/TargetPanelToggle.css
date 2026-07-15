@@ -63,3 +63,49 @@
   background: var(--map-color-accent);
   border-radius: var(--map-radius-pill);
 }
+
+@media (width <= 820px) {
+  .target-panel-toggle {
+    position: fixed;
+    left: 50%;
+    bottom: calc(14px + var(--map-safe-bottom));
+    z-index: 5;
+    min-width: 132px;
+    min-height: 52px;
+    justify-content: center;
+    padding: 10px 15px 10px 12px;
+    border-radius: var(--map-radius-pill);
+    box-shadow:
+      var(--map-shadow-control),
+      0 8px 28px color-mix(in srgb, var(--map-color-canvas) 34%, transparent);
+    transform: translateX(-50%);
+    transition:
+      opacity var(--map-transition-fast),
+      transform var(--map-transition-fast),
+      background var(--map-transition-fast),
+      border-color var(--map-transition-fast);
+  }
+
+  .target-panel-toggle[data-open="true"] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 16px) scale(0.94);
+    visibility: hidden;
+  }
+
+  .target-panel-toggle__icon {
+    width: 27px;
+    height: 27px;
+  }
+
+  .target-panel-toggle__count {
+    min-width: 23px;
+    height: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .target-panel-toggle {
+    transition: none;
+  }
+}

@@ -1,13 +1,10 @@
 import "./PublicationOverlay.css";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { AirTarget } from "../../../model/airTarget";
 import { TARGET_TYPES } from "../../../model/targetCatalog";
 import { TargetTypeIcon } from "../../../components/TargetIcons/TargetIcons";
-import { usePublicationSummary } from "../../hooks/usePublicationSummary";
-import type {
-  PublicationLocationSummary,
-  PublicationTargetCount,
-} from "../../model/publicationSummary";
+import type { PublicationTargetCount } from "../../model/publicationSummary";
+import { createPublicationSummary } from "../../services/publicationSummary";
 
 type PublicationOverlayProps = {
   onExit: () => void;
@@ -55,56 +52,16 @@ const TargetCount = ({ count }: { count: PublicationTargetCount }) => {
   );
 };
 
-const LocationRow = ({
-  location,
-}: {
-  location: PublicationLocationSummary;
-}) => (
-  <li>
-    <div>
-      <span>{location.name}</span>
-      <strong>{location.total}</strong>
-    </div>
-    <p>
-      {location.counts.map((count) => (
-        <span key={count.type}>
-          {TARGET_TYPES[count.type].label} {count.count}
-        </span>
-      ))}
-    </p>
-  </li>
-);
-
-const LocationSection = ({
-  emptyText,
-  locations,
-  title,
-}: {
-  emptyText: string;
-  locations: readonly PublicationLocationSummary[];
-  title: string;
-}) => (
-  <section className="publication-locations">
-    <h3>{title}</h3>
-    {locations.length > 0 ? (
-      <ul>
-        {locations.slice(0, 4).map((location) => (
-          <LocationRow key={location.name} location={location} />
-        ))}
-      </ul>
-    ) : (
-      <p className="publication-locations__empty">{emptyText}</p>
-    )}
-  </section>
-);
-
 export const PublicationOverlay = ({
   onExit,
   onZoomIn,
   onZoomOut,
   targets,
 }: PublicationOverlayProps) => {
-  const { isLoading, summary } = usePublicationSummary(targets);
+  const summary = useMemo(
+    () => createPublicationSummary(targets),
+    [targets],
+  );
   const [areControlsVisible, setAreControlsVisible] = useState(true);
 
   useEffect(() => {
@@ -132,14 +89,14 @@ export const PublicationOverlay = ({
   }, []);
 
   useEffect(() => {
-    if (isLoading || !areControlsVisible) return;
+    if (!areControlsVisible) return;
 
     const timeoutId = window.setTimeout(
       () => setAreControlsVisible(false),
       3200
     );
     return () => window.clearTimeout(timeoutId);
-  }, [areControlsVisible, isLoading]);
+  }, [areControlsVisible]);
 
   return (
     <div className="publication-overlay" aria-label="Режим публікації">
@@ -166,38 +123,13 @@ export const PublicationOverlay = ({
           </p>
         </section>
 
-        <aside className="publication-summary">
-          <div className="publication-summary__header">
-            <span>Оперативна картина</span>
-            <strong>{summary.total}</strong>
-          </div>
-          {isLoading ? (
-            <p className="publication-summary__loading">Визначаємо області…</p>
-          ) : summary.total > 0 ? (
-            <div className="publication-summary__locations">
-              <LocationSection
-                emptyText="Області не визначено"
-                locations={summary.regions}
-                title="За областями"
-              />
-            </div>
-          ) : (
-            <p className="publication-summary__loading">
-              У поточному кадрі немає цілей
-            </p>
-          )}
-        </aside>
       </div>
 
       <div
         className="publication-controls"
-        data-visible={areControlsVisible || isLoading}
+        data-visible={areControlsVisible}
       >
-        <span>
-          {isLoading
-            ? "Готуємо підсумок…"
-            : "Рухайте й масштабуйте карту. Керування сховається автоматично."}
-        </span>
+        <span>Рухайте й масштабуйте карту. Керування сховається автоматично.</span>
         <div className="publication-controls__actions">
           <div className="publication-controls__zoom">
             <button

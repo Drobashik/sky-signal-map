@@ -16,9 +16,12 @@ import {
   IMPORTANT_CITY_FILTER,
   LINE_WIDTH_MEDIUM,
   LINE_WIDTH_STRONG,
+  ORIENTATION_TOWN_FILTER,
+  ORIENTATION_TOWN_TEXT_SIZE,
   REGIONAL_CITY_FILTER,
-  REGION_NAME_UK,
+  SECONDARY_ORIENTATION_TOWN_FILTER,
 } from "./styleExpressions";
+import { CITY_AND_TOWN_LABEL_MIN_ZOOM } from "./theme";
 
 export const addUkraineLayers = (map: Map, theme: MapThemeId) => {
   const colors = getMapThemePalette(theme);
@@ -92,35 +95,11 @@ export const addUkraineLayers = (map: Map, theme: MapThemeId) => {
   } as AddLayerObject);
 
   addLayer(map, {
-    id: "ukraine-region-labels",
-    type: "symbol",
-    source: REGIONS_SOURCE_ID,
-    minzoom: 5.25,
-    maxzoom: 9.2,
-    layout: {
-      "text-field": REGION_NAME_UK,
-      "text-font": ["Noto Sans Regular"],
-      "text-size": ["interpolate", ["linear"], ["zoom"], 5, 10.5, 8, 13.5],
-      "text-letter-spacing": 0,
-      "text-transform": "none",
-      "text-padding": 10,
-      "symbol-placement": "point",
-      "text-allow-overlap": false,
-      "text-ignore-placement": false,
-    },
-    paint: {
-      "text-color": colors.regionLabel,
-      "text-halo-color": colors.labelHalo,
-      "text-halo-width": 2.1,
-      "text-opacity": colors.regionLabelOpacity,
-    },
-  } as AddLayerObject);
-
-  addLayer(map, {
     id: "ukraine-city-dots",
     type: "circle",
     source: CITIES_SOURCE_ID,
     minzoom: 4.4,
+    filter: ["!=", ["get", "class"], "town"],
     paint: {
       "circle-radius": CITY_RADIUS,
       "circle-color": getCityColor(theme),
@@ -161,8 +140,9 @@ export const addUkraineLayers = (map: Map, theme: MapThemeId) => {
     paint: {
       "text-color": colors.importantCityLabel,
       "text-halo-color": colors.labelHalo,
-      "text-halo-width": 2.55,
-      "text-halo-blur": 0.06,
+      "text-halo-width": 3.25,
+      "text-halo-blur": 0,
+      "text-opacity": 1,
     },
   } as AddLayerObject);
 
@@ -188,8 +168,63 @@ export const addUkraineLayers = (map: Map, theme: MapThemeId) => {
     paint: {
       "text-color": colors.regionalCityLabel,
       "text-halo-color": colors.labelHalo,
-      "text-halo-width": 2.45,
-      "text-halo-blur": 0.06,
+      "text-halo-width": 3.15,
+      "text-halo-blur": 0,
+      "text-opacity": 1,
+    },
+  } as AddLayerObject);
+
+  addLayer(map, {
+    id: "ukraine-orientation-town-labels",
+    type: "symbol",
+    source: CITIES_SOURCE_ID,
+    minzoom: CITY_AND_TOWN_LABEL_MIN_ZOOM,
+    filter: ORIENTATION_TOWN_FILTER,
+    layout: {
+      "text-field": ["get", "nameUk"],
+      "text-font": ["Noto Sans Regular"],
+      "text-size": ORIENTATION_TOWN_TEXT_SIZE,
+      "text-letter-spacing": 0.005,
+      "text-transform": "none",
+      "text-padding": 5,
+      "symbol-sort-key": ["get", "rank"],
+      "text-allow-overlap": true,
+      "text-ignore-placement": false,
+    },
+    paint: {
+      "text-color": colors.townLabel,
+      "text-halo-color": colors.labelHalo,
+      "text-halo-width": 2.9,
+      "text-halo-blur": 0,
+      "text-opacity": 1,
+    },
+  } as AddLayerObject);
+
+  addLayer(map, {
+    id: "ukraine-secondary-town-labels",
+    type: "symbol",
+    source: CITIES_SOURCE_ID,
+    minzoom: CITY_AND_TOWN_LABEL_MIN_ZOOM,
+    filter: SECONDARY_ORIENTATION_TOWN_FILTER,
+    layout: {
+      "text-field": ["get", "nameUk"],
+      "text-font": ["Noto Sans Regular"],
+      "text-size": ORIENTATION_TOWN_TEXT_SIZE,
+      "text-variable-anchor": ["top", "bottom", "left", "right"],
+      "text-radial-offset": 0.55,
+      "text-letter-spacing": 0.005,
+      "text-transform": "none",
+      "text-padding": 4,
+      "symbol-sort-key": ["get", "rank"],
+      "text-allow-overlap": false,
+      "text-ignore-placement": false,
+    },
+    paint: {
+      "text-color": colors.townLabel,
+      "text-halo-color": colors.labelHalo,
+      "text-halo-width": 2.75,
+      "text-halo-blur": 0,
+      "text-opacity": 1,
     },
   } as AddLayerObject);
 };

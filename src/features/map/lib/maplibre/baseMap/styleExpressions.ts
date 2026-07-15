@@ -166,9 +166,9 @@ export const CITY_RADIUS: ExpressionSpecification = [
   ["linear"],
   ["zoom"],
   4,
-  ["match", ["get", "class"], "capital", 5.6, "major", 3.9, 3.3],
+  ["match", ["get", "class"], "capital", 4, "major", 3, 3],
   8,
-  ["match", ["get", "class"], "capital", 9.4, "major", 6.5, 5.6],
+  ["match", ["get", "class"], "capital", 4, "major", 3, 3],
 ];
 
 export const CITY_TEXT_SIZE: ExpressionSpecification = [
@@ -176,9 +176,21 @@ export const CITY_TEXT_SIZE: ExpressionSpecification = [
   ["linear"],
   ["zoom"],
   4,
-  ["match", ["get", "class"], "capital", 15.5, "major", 13, 11.75],
+  ["match", ["get", "class"], "capital", 14, "major", 12, 12],
   8,
-  ["match", ["get", "class"], "capital", 21.5, "major", 17.5, 15.5],
+  ["match", ["get", "class"], "capital", 14, "major", 12, 12],
+];
+
+export const ORIENTATION_TOWN_TEXT_SIZE: ExpressionSpecification = [
+  "interpolate",
+  ["linear"],
+  ["zoom"],
+  4.8,
+  7.75,
+  6.5,
+  10,
+  9,
+  14,
 ];
 
 export const LINE_WIDTH_MEDIUM: ExpressionSpecification = [
@@ -215,4 +227,16 @@ export const REGIONAL_CITY_FILTER: ExpressionSpecification = [
   "==",
   ["get", "class"],
   "regional",
+];
+
+export const ORIENTATION_TOWN_FILTER: ExpressionSpecification = [
+  "all",
+  ["==", ["get", "class"], "town"],
+  ["<=", ["get", "rank"], 58],
+];
+
+export const SECONDARY_ORIENTATION_TOWN_FILTER: ExpressionSpecification = [
+  "all",
+  ["==", ["get", "class"], "town"],
+  [">", ["get", "rank"], 58],
 ];
