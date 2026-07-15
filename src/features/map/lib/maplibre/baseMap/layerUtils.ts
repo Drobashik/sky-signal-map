@@ -25,3 +25,14 @@ export const setLayout = (
     map.setLayoutProperty(layerId, property, value);
   }
 };
+
+export const setLayerZoomRange = (
+  map: Map,
+  layerId: string,
+  minZoom: number,
+  maxZoom = 24,
+) => {
+  if (map.getLayer(layerId)) {
+    map.setLayerZoomRange(layerId, minZoom, maxZoom);
+  }
+};
