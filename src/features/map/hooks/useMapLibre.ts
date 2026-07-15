@@ -1,5 +1,5 @@
 import { Map } from "maplibre-gl";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   AirTarget,
   TargetCoordinates,
@@ -23,6 +23,8 @@ type UseMapLibreOptions = {
   currentDirection: number;
   isGroupSelectionMode: boolean;
   isPlacingTarget: boolean;
+  isPublicationMode: boolean;
+  onPublicationTargetsChange: (targets: readonly AirTarget[]) => void;
   onTargetAdd: (coordinates: TargetCoordinates) => void;
   onTargetSelectionChange: (
     targetIds: readonly string[],
@@ -42,6 +44,7 @@ type MapStateSnapshot = Pick<
   | "currentDirection"
   | "isGroupSelectionMode"
   | "isPlacingTarget"
+  | "isPublicationMode"
   | "selectedTargetId"
   | "selectedTargetIds"
   | "theme"
@@ -53,6 +56,8 @@ export const useMapLibre = ({
   currentDirection,
   isGroupSelectionMode,
   isPlacingTarget,
+  isPublicationMode,
+  onPublicationTargetsChange,
   onTargetAdd,
   onTargetSelectionChange,
   onTargetsMove,
@@ -68,6 +73,7 @@ export const useMapLibre = ({
     currentDirection,
     isGroupSelectionMode,
     isPlacingTarget,
+    isPublicationMode,
     selectedTargetId,
     selectedTargetIds,
     theme,
@@ -87,6 +93,7 @@ export const useMapLibre = ({
       currentDirection,
       isGroupSelectionMode,
       isPlacingTarget,
+      isPublicationMode,
       selectedTargetId,
       selectedTargetIds,
       theme,
@@ -97,6 +104,7 @@ export const useMapLibre = ({
     currentDirection,
     isGroupSelectionMode,
     isPlacingTarget,
+    isPublicationMode,
     selectedTargetId,
     selectedTargetIds,
     theme,
@@ -152,8 +160,12 @@ export const useMapLibre = ({
           updateTargetSource(
             map,
             stateRef.current.targets,
-            stateRef.current.selectedTargetIds,
-            stateRef.current.selectedTargetId,
+            stateRef.current.isPublicationMode
+              ? []
+              : stateRef.current.selectedTargetIds,
+            stateRef.current.isPublicationMode
+              ? null
+              : stateRef.current.selectedTargetId,
           );
         })
         .catch((error: unknown) => {
@@ -194,8 +206,12 @@ export const useMapLibre = ({
           updateTargetSource(
             map,
             stateRef.current.targets,
-            stateRef.current.selectedTargetIds,
-            stateRef.current.selectedTargetId,
+            stateRef.current.isPublicationMode
+              ? []
+              : stateRef.current.selectedTargetIds,
+            stateRef.current.isPublicationMode
+              ? null
+              : stateRef.current.selectedTargetId,
           );
         })
         .catch((error: unknown) => {
@@ -222,16 +238,45 @@ export const useMapLibre = ({
       updateTargetSource(
         mapRef.current,
         targets,
-        selectedTargetIds,
-        selectedTargetId,
+        isPublicationMode ? [] : selectedTargetIds,
+        isPublicationMode ? null : selectedTargetId,
       );
     }
-  }, [selectedTargetId, selectedTargetIds, targets]);
+  }, [isPublicationMode, selectedTargetId, selectedTargetIds, targets]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !isPublicationMode) return;
+    let updateTimeout: ReturnType<typeof window.setTimeout> | undefined;
+
+    const updateVisiblePublicationTargets = () => {
+      if (updateTimeout) window.clearTimeout(updateTimeout);
+      const bounds = map.getBounds();
+      onPublicationTargetsChange(
+        targets.filter((target) => bounds.contains(target.coordinates)),
+      );
+    };
+
+    const scheduleVisiblePublicationTargetsUpdate = () => {
+      if (updateTimeout) window.clearTimeout(updateTimeout);
+      updateTimeout = window.setTimeout(updateVisiblePublicationTargets, 140);
+    };
+
+    map.on("move", scheduleVisiblePublicationTargetsUpdate);
+    map.on("moveend", updateVisiblePublicationTargets);
+    return () => {
+      if (updateTimeout) window.clearTimeout(updateTimeout);
+      map.off("move", scheduleVisiblePublicationTargetsUpdate);
+      map.off("moveend", updateVisiblePublicationTargets);
+    };
+  }, [isPublicationMode, onPublicationTargetsChange, targets]);
 
   useEffect(() => {
     if (!mapRef.current) return;
 
-    mapRef.current.getCanvas().style.cursor = isPlacingTarget
+    mapRef.current.getCanvas().style.cursor = isPublicationMode
+      ? ""
+      : isPlacingTarget
       ? getTargetCursor(activeTargetType, currentDirection, theme)
       : isGroupSelectionMode
         ? "crosshair"
@@ -241,8 +286,33 @@ export const useMapLibre = ({
     currentDirection,
     isGroupSelectionMode,
     isPlacingTarget,
+    isPublicationMode,
     theme,
   ]);
 
-  return { isMapLoading, mapContainerRef };
+  const getVisibleTargets = useCallback(() => {
+    const map = mapRef.current;
+    if (!map) return [...stateRef.current.targets];
+
+    const bounds = map.getBounds();
+    return stateRef.current.targets.filter((target) =>
+      bounds.contains(target.coordinates),
+    );
+  }, []);
+
+  const zoomIn = useCallback(() => {
+    mapRef.current?.zoomIn({ duration: 240 });
+  }, []);
+
+  const zoomOut = useCallback(() => {
+    mapRef.current?.zoomOut({ duration: 240 });
+  }, []);
+
+  return {
+    getVisibleTargets,
+    isMapLoading,
+    mapContainerRef,
+    zoomIn,
+    zoomOut,
+  };
 };

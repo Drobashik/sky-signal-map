@@ -2,6 +2,7 @@ import "../../styles/mapTheme.css";
 import "./MapView.css";
 import "./MapLibreControls.css";
 import { useCallback, useState } from "react";
+import type { AirTarget } from "../../model/airTarget";
 import { useAirTargets } from "../../hooks/useAirTargets";
 import { useMapLibre } from "../../hooks/useMapLibre";
 import { useMapTheme } from "../../hooks/useMapTheme";
@@ -13,12 +14,16 @@ import { TargetPanel } from "../TargetPanel/TargetPanel";
 import { TargetPanelToggle } from "../TargetPanelToggle/TargetPanelToggle";
 import { TargetGroupSelectionToggle } from "../TargetGroupSelectionToggle/TargetGroupSelectionToggle";
 import { ThemeToggle } from "../ThemeToggle/ThemeToggle";
+import { PublicationModeToggle } from "../../publication/components/PublicationModeToggle/PublicationModeToggle";
+import { PublicationOverlay } from "../../publication/components/PublicationOverlay/PublicationOverlay";
 
 export const MapView = () => {
   const [isClearTargetsDialogOpen, setIsClearTargetsDialogOpen] =
     useState(false);
   const [isTargetPanelOpen, setIsTargetPanelOpen] = useState(false);
   const [isGroupSelectionMode, setIsGroupSelectionMode] = useState(false);
+  const [isPublicationMode, setIsPublicationMode] = useState(false);
+  const [publicationTargets, setPublicationTargets] = useState<AirTarget[]>([]);
   const openTargetPanel = useCallback(() => setIsTargetPanelOpen(true), []);
   const { theme, toggleTheme } = useMapTheme({ storage: localThemeStorage });
   const {
@@ -42,11 +47,25 @@ export const MapView = () => {
     storage: localTargetStorage,
     onTargetSelect: openTargetPanel,
   });
-  const { isMapLoading, mapContainerRef } = useMapLibre({
+  const handlePublicationTargetsChange = useCallback(
+    (visibleTargets: readonly AirTarget[]) => {
+      setPublicationTargets([...visibleTargets]);
+    },
+    [],
+  );
+  const {
+    getVisibleTargets,
+    isMapLoading,
+    mapContainerRef,
+    zoomIn,
+    zoomOut,
+  } = useMapLibre({
     activeTargetType,
     currentDirection,
     isGroupSelectionMode,
     isPlacingTarget,
+    isPublicationMode,
+    onPublicationTargetsChange: handlePublicationTargetsChange,
     onTargetAdd: addTargetAt,
     onTargetSelectionChange: setTargetSelection,
     onTargetsMove: moveTargets,
@@ -115,31 +134,51 @@ export const MapView = () => {
     [deleteTarget, targets.length],
   );
 
+  const activatePublicationMode = useCallback(() => {
+    setIsClearTargetsDialogOpen(false);
+    setIsGroupSelectionMode(false);
+    setIsTargetPanelOpen(false);
+    stopTargetPlacement();
+    setPublicationTargets(getVisibleTargets());
+    setIsPublicationMode(true);
+  }, [getVisibleTargets, stopTargetPlacement]);
+
+  const exitPublicationMode = useCallback(() => {
+    setIsPublicationMode(false);
+    setPublicationTargets([]);
+  }, []);
+
   return (
     <div
       className="map-shell"
       data-group-selection={isGroupSelectionMode}
+      data-publication-mode={isPublicationMode}
       data-theme={theme}
     >
       <div ref={mapContainerRef} className="map-container" />
-      <div className="map-toolbar">
-        <TargetPanelToggle
-          activeTargetType={activeTargetType}
-          isOpen={isTargetPanelOpen}
-          isPlacingTarget={isPlacingTarget}
-          onClick={() => setIsTargetPanelOpen((isOpen) => !isOpen)}
-          targetCount={targets.length}
-        />
-        {targets.length > 1 && (
-          <TargetGroupSelectionToggle
-            isActive={isGroupSelectionMode}
-            onToggle={toggleGroupSelectionMode}
-            selectedCount={selectedTargetIds.length}
+      {!isPublicationMode && (
+        <div className="map-toolbar">
+          <TargetPanelToggle
+            activeTargetType={activeTargetType}
+            isOpen={isTargetPanelOpen}
+            isPlacingTarget={isPlacingTarget}
+            onClick={() => setIsTargetPanelOpen((isOpen) => !isOpen)}
+            targetCount={targets.length}
           />
-        )}
-        <ThemeToggle theme={theme} onToggle={toggleTheme} />
-      </div>
-      {isGroupSelectionMode && (
+          {targets.length > 1 && (
+            <TargetGroupSelectionToggle
+              isActive={isGroupSelectionMode}
+              onToggle={toggleGroupSelectionMode}
+              selectedCount={selectedTargetIds.length}
+            />
+          )}
+          {targets.length > 0 && (
+            <PublicationModeToggle onActivate={activatePublicationMode} />
+          )}
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
+        </div>
+      )}
+      {!isPublicationMode && isGroupSelectionMode && (
         <div className="target-selection-hint" role="status">
           <strong>
             {selectedTargetIds.length > 0
@@ -153,7 +192,7 @@ export const MapView = () => {
           </span>
         </div>
       )}
-      {isTargetPanelOpen && (
+      {!isPublicationMode && isTargetPanelOpen && (
         <TargetPanel
           activeTargetType={activeTargetType}
           direction={currentDirection}
@@ -169,14 +208,22 @@ export const MapView = () => {
           targets={targets}
         />
       )}
-      {isClearTargetsDialogOpen && (
+      {!isPublicationMode && isClearTargetsDialogOpen && (
         <ClearTargetsDialog
           onCancel={cancelClearTargets}
           onConfirm={handleClearTargets}
           targetCount={targets.length}
         />
       )}
-      <MapLoadingIndicator isVisible={isMapLoading} />
+      {isPublicationMode && (
+        <PublicationOverlay
+          onExit={exitPublicationMode}
+          onZoomIn={zoomIn}
+          onZoomOut={zoomOut}
+          targets={publicationTargets}
+        />
+      )}
+      {!isPublicationMode && <MapLoadingIndicator isVisible={isMapLoading} />}
     </div>
   );
 };

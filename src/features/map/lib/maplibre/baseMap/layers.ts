@@ -151,6 +151,8 @@ export const addUkraineLayers = (map: Map, theme: MapThemeId) => {
       "text-size": CITY_TEXT_SIZE,
       "text-anchor": "top",
       "text-offset": [0, 1],
+      "text-letter-spacing": 0,
+      "text-transform": "none",
       "text-padding": 8,
       "symbol-sort-key": ["get", "rank"],
       "text-allow-overlap": true,
@@ -159,8 +161,8 @@ export const addUkraineLayers = (map: Map, theme: MapThemeId) => {
     paint: {
       "text-color": colors.importantCityLabel,
       "text-halo-color": colors.labelHalo,
-      "text-halo-width": 3.2,
-      "text-halo-blur": 0.65,
+      "text-halo-width": 2.55,
+      "text-halo-blur": 0.06,
     },
   } as AddLayerObject);
 
@@ -176,6 +178,8 @@ export const addUkraineLayers = (map: Map, theme: MapThemeId) => {
       "text-size": CITY_TEXT_SIZE,
       "text-anchor": "top",
       "text-offset": [0, 1],
+      "text-letter-spacing": 0,
+      "text-transform": "none",
       "text-padding": 8,
       "symbol-sort-key": ["get", "rank"],
       "text-allow-overlap": true,
@@ -184,8 +188,8 @@ export const addUkraineLayers = (map: Map, theme: MapThemeId) => {
     paint: {
       "text-color": colors.regionalCityLabel,
       "text-halo-color": colors.labelHalo,
-      "text-halo-width": 3.25,
-      "text-halo-blur": 0.7,
+      "text-halo-width": 2.45,
+      "text-halo-blur": 0.06,
     },
   } as AddLayerObject);
 };

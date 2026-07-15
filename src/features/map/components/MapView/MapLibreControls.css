@@ -25,3 +25,7 @@
   border-color: var(--map-scale-border);
   box-shadow: var(--map-shadow-soft);
 }
+
+.map-shell[data-publication-mode="true"] .maplibregl-control-container {
+  display: none;
+}
